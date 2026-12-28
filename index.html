@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eBay Fee &amp; Profit Calculator 2026 – for international sellers</title>
+<meta name="description" content="Free eBay fee calculator updated for 2026. See your real profit after eBay fees, the international fee, promoted listings, Payoneer, currency conversion and your own costs.">
+<!-- SEO:inicio -->
+<link rel="canonical" href="https://claritools.github.io/ebay-calculator/">
+<link rel="alternate" hreflang="en" href="https://claritools.github.io/ebay-calculator/">
+<link rel="alternate" hreflang="es" href="https://claritools.github.io/ebay-calculator/es/">
+<link rel="alternate" hreflang="x-default" href="https://claritools.github.io/ebay-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://claritools.github.io/ebay-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What actually reaches your bank from an eBay sale">
+<meta property="og:description" content="Free calculator: eBay fees, international fee, Payoneer, currency conversion and your own costs.">
+<meta property="og:image" content="https://claritools.github.io/ebay-calculator/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"eBay Fee & Profit Calculator","url":"https://claritools.github.io/ebay-calculator/","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<!-- SEO:fin -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6EBEF; --paper:#FFFFFF; --ink:#16212C; --muted:#5B6875; --line:#CBD3DA;
+  --field:#F4F6F8; --blue:#2C5A86; --green:#1D7449; --red:#B13A2E; --amber:#A0660F;
+  --seg1:#2C5A86; --seg2:#6B8FB3; --seg3:#B13A2E; --seg4:#D07A5F; --seg5:#A0660F; --seg6:#8C96A0; --seg7:#1D7449;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121920; --paper:#1B242E; --ink:#E4EAF0; --muted:#97A4B1; --line:#2F3B47;
+    --field:#232E39; --blue:#7FB0DE; --green:#5CC28C; --red:#EE7D70; --amber:#E0A84E;
+    --seg1:#7FB0DE; --seg2:#4D7499; --seg3:#EE7D70; --seg4:#B9604A; --seg5:#E0A84E; --seg6:#66727E; --seg7:#5CC28C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121920; --paper:#1B242E; --ink:#E4EAF0; --muted:#97A4B1; --line:#2F3B47;
+  --field:#232E39; --blue:#7FB0DE; --green:#5CC28C; --red:#EE7D70; --amber:#E0A84E;
+  --seg1:#7FB0DE; --seg2:#4D7499; --seg3:#EE7D70; --seg4:#B9604A; --seg5:#E0A84E; --seg6:#66727E; --seg7:#5CC28C;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.hero{padding:44px 20px 26px;position:relative}
+.lang{position:absolute;top:16px;right:20px;font:inherit;font-weight:600;font-size:.9rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:520px){header.hero{padding-top:62px}}
+.hero h1{font-stretch:78%;font-weight:800;font-size:clamp(2rem,5vw,3.3rem);line-height:1.02;margin:0 0 12px;max-width:17ch;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);max-width:60ch;font-size:1.06rem}
+.verified{display:inline-block;margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start;padding-bottom:40px}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.mode{display:flex;gap:0;border:1.5px solid var(--ink);border-radius:999px;padding:3px;width:max-content;margin-bottom:18px;background:var(--paper)}
+.mode button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+@media (max-width:520px){.mode{width:100%}.mode button{flex:1;padding:8px 6px;font-size:.92rem}}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+fieldset{border:0;margin:0 0 14px;padding:18px 18px 8px;background:var(--paper);border-radius:6px;border-left:4px solid var(--blue)}
+fieldset.intl{border-left-color:var(--amber)}
+fieldset.extra{border-left-color:var(--muted)}
+legend{float:left;width:100%;padding:0;font-weight:700;font-size:1.08rem;font-stretch:85%;margin-bottom:4px}
+.hint{clear:both;color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.fields{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px 16px;margin-bottom:10px;align-items:start}
+.fields>*{min-width:0}
+fieldset{min-width:0;min-inline-size:0}
+.add-btn{box-sizing:border-box;max-width:100%}
+label.f,div.f{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600;min-width:0}
+label.f>span:first-child,div.f>label:first-child{min-height:2.6em;display:flex;align-items:flex-end;line-height:1.3}
+@media (max-width:520px){label.f>span:first-child,div.f>label:first-child{min-height:0}}
+label.f small{font-weight:400;color:var(--muted)}
+.inp{position:relative;display:flex;align-items:center;width:100%;min-width:0}
+.inp span{position:absolute;color:var(--muted);font-size:.95rem;pointer-events:none}
+.inp span.pre{left:10px}.inp span.suf{right:10px}
+input:not([type="checkbox"]),select{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:42px}
+select{text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding-right:28px}
+.inp.pre input{padding-left:22px}.inp.suf input{padding-right:26px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;margin:4px 0 12px;clear:both}
+.check input{width:20px;height:20px;margin:1px 0 0;padding:0;flex:none;accent-color:var(--blue);cursor:pointer}
+.check{cursor:pointer}
+.check small{display:block;color:var(--muted)}
+
+.xrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.1fr) auto;gap:8px;margin-bottom:8px;align-items:center}
+@media (max-width:520px){.xrow{grid-template-columns:1fr 1fr;}.xrow .xname{grid-column:1/-1}}
+.icon-btn{font:inherit;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:4px;width:38px;height:38px;cursor:pointer;font-size:1.1rem;line-height:1}
+.icon-btn:hover{color:var(--red);border-color:var(--red)}
+.add-btn{font:inherit;font-weight:600;background:transparent;border:1.5px dashed var(--line);color:var(--ink);border-radius:4px;padding:9px 12px;cursor:pointer;width:100%;margin:2px 0 10px}
+.add-btn:hover{border-color:var(--ink)}
+.empty{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+
+/* Receipt */
+.receipt-col{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+@media (max-width:880px){.receipt-col{position:static}}
+.receipt{background:var(--paper);padding:22px 22px 18px;position:relative;
+  --tooth:9px;
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) bottom/var(--tooth) 10px repeat-x, linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;
+          mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) bottom/var(--tooth) 10px repeat-x, linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;
+  padding-bottom:30px}
+.receipt h2{font-size:1rem;font-weight:700;margin:0 0 2px;font-stretch:85%}
+.receipt .sub{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.93rem}
+.rl .v{white-space:nowrap}
+.rl.info{color:var(--muted);font-size:.85rem}
+.rl.neg .v{color:var(--ink)}
+.rl.total{border-top:1.5px dashed var(--line);margin-top:4px;padding-top:9px;font-weight:700}
+.rl.group{color:var(--muted);font-size:.8rem;padding-top:12px;font-weight:600}
+.net{border-top:2px solid var(--ink);margin-top:12px;padding-top:12px}
+.net .lbl{font-size:.9rem;color:var(--muted)}
+.net .big{font-stretch:75%;font-weight:800;font-size:clamp(2.6rem,6vw,3.4rem);line-height:1;margin:2px 0 4px}
+.net .big.pos{color:var(--green)}.net .big.negv{color:var(--red)}
+.net .local{font-size:1rem;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kpi{background:var(--field);border-radius:4px;padding:8px 10px}
+.kpi b{display:block;font-size:1.1rem}
+.kpi span{font-size:.78rem;color:var(--muted)}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:16px 0 8px;background:var(--field)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c);vertical-align:-1px}
+.target-out{font-size:.95rem;margin:0 0 10px}
+.target-out b{font-size:1.5rem;font-stretch:80%;display:block;color:var(--blue)}
+
+.cta{margin-top:18px;background:var(--ink);color:var(--paper);border-radius:6px;padding:18px}
+.cta h3{margin:0 0 6px;font-size:1.05rem;font-stretch:85%}
+.cta p{margin:0 0 12px;font-size:.92rem;opacity:.85}
+.cta a.btn{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:4px}
+.freebie{margin-top:12px;font-size:.9rem;color:var(--muted)}
+
+section.faq{padding:10px 0 40px;max-width:72ch}
+.faq h2{font-stretch:80%;font-size:1.8rem;margin:10px 0 14px}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin:8px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){.net .big{transition:color .2s}}
+.step-note{clear:both;font-size:.9rem;margin:2px 0 10px;padding:9px 12px;border-radius:4px;background:var(--field);border-left:3px solid var(--amber)}
+.step-note.ok{border-left-color:var(--green)}
+.site-note{clear:both;color:var(--muted);font-size:.82rem;margin:0 0 10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;clear:both;margin:2px 0 10px}
+.ghost{font:inherit;font-size:.88rem;font-weight:600;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.ghost:hover{border-color:var(--ink)}
+details.adv{background:var(--paper);border-radius:6px;margin:0 0 14px;border-left:4px solid var(--muted)}
+details.adv>summary{cursor:pointer;font-weight:700;padding:16px 18px;font-stretch:85%;font-size:1.02rem;list-style:none}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::before{content:"+";display:inline-block;width:1.2em;font-weight:800;color:var(--blue)}
+details.adv[open]>summary::before{content:"–"}
+details.adv>summary small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-left:1.2em}
+details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid var(--line)}
+.empty-receipt{color:var(--muted);font-size:.95rem;padding:18px 0}
+.verdict{display:inline-block;font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:999px;margin-top:6px}
+.verdict.loss{background:var(--red);color:var(--paper)}
+.verdict.risky{background:#F3D9D4;color:#8A2A20}
+.verdict.thin{background:#F6E7C9;color:#7A4D0B}
+.verdict.healthy{background:#D5EBDD;color:#165C39}
+:root[data-theme="dark"] .verdict.risky,:root[data-theme="dark"] .verdict.thin,:root[data-theme="dark"] .verdict.healthy{background:var(--field);color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .verdict.risky,:root:not([data-theme="light"]) .verdict.thin,:root:not([data-theme="light"]) .verdict.healthy{background:var(--field);color:var(--ink)}}
+.vnote{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
+.target-type{display:flex;gap:8px}
+.target-type .inp{flex:1}
+.target-type select{width:auto;flex:none}
+.mbar{display:none}
+@media (max-width:880px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;
+    background:var(--ink);color:var(--paper);padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));font-weight:700}
+  .mbar a{color:var(--paper);font-size:.85rem;font-weight:600}
+  .mbar .mnet{font-size:1.3rem;font-stretch:80%}
+  body{padding-bottom:64px}
+}
+
+</style>
+
+</head>
+<body>
+<header class="hero wrap">
+  <button type="button" class="lang" id="langBtn" data-i18n="langBtn">Spanish</button>
+  <h1 data-i18n="h1">What actually reaches your bank from an eBay sale</h1>
+  <p data-i18n="heroP">Most eBay calculators stop at the fee. This one follows the money all the way: eBay fees, ads, getting paid abroad, currency conversion and the costs only you know about.</p>
+  <span class="verified" data-i18n-html="verified">US fee rates checked December 2026 against <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" target="_blank" rel="noopener">eBay’s official fee page</a>.</span>
+</header>
+
+<main class="wrap">
+<div class="grid">
+<div>
+  <fieldset class="intl">
+    <legend data-i18n="s1Title">1. About you</legend>
+    <div class="fields">
+      <label class="f"><span data-i18n="live">Where do you live?</span>
+        <select id="live">
+          <option value="us" data-i18n="lvUS">United States</option>
+          <option value="mx" data-i18n="lvMX">Mexico</option>
+          <option value="gt" data-i18n="lvGT">Guatemala</option>
+          <option value="co" data-i18n="lvCO">Colombia</option>
+          <option value="latam" data-i18n="lvLATAM">Another Latin American country</option>
+          <option value="row" data-i18n="lvROW">Africa or another country</option>
+          <option value="eeu" data-i18n="lvEEU">Eastern Europe &amp; Balkans (outside the EU)</option>
+          <option value="apac" data-i18n="lvAPAC">Rest of Asia-Pacific</option>
+          <option value="jp" data-i18n="lvJP">Japan</option>
+          <option value="kr" data-i18n="lvKR">South Korea</option>
+          <option value="in" data-i18n="lvIN">India</option>
+          <option value="nz" data-i18n="lvNZ">New Zealand</option>
+          <option value="other" data-i18n="lvOther">My country isn’t listed</option>
+        </select><small data-i18n="liveHint">This decides eBay’s international fee and how you get paid.</small></label>
+      <label class="f"><span data-i18n="buyers">Where are your buyers?</span>
+        <select id="buyers">
+          <option value="us" data-i18n="byUS">In the United States</option>
+          <option value="home" data-i18n="byHome">In my own country</option>
+          <option value="other" data-i18n="byOther">In other countries</option>
+        </select><small data-i18n="buyersHint">Most eBay buyers are in the US.</small></label>
+      <label class="f" id="customIntlWrap" hidden><span data-i18n="customIntl">International fee for my country</span><div class="inp suf"><span class="suf">%</span><input id="customIntl" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1.55"></div><small data-i18n-html="customIntlHint">Find it on <a href="https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224" target="_blank" rel="noopener">eBay’s international fees page</a>.</small></label>
+    </div>
+    <p class="step-note" id="intlExplain"></p>
+    <p class="site-note" data-i18n="siteNote">Fees are for ebay.com, eBay’s US site. Selling on eBay UK, Germany, Australia or other eBay sites uses different fees.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="s2Title">2. The sale</legend>
+    <div class="mode" role="group" data-i18n-aria="modeAria" aria-label="Calculator mode" style="clear:both">
+      <button type="button" id="modeProfit" aria-pressed="true" data-i18n="modeProfit">Find my profit</button>
+      <button type="button" id="modePrice" aria-pressed="false" data-i18n="modePrice">Find my price</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="exampleBtn" data-i18n="exampleBtn">Try an example</button>
+      <button type="button" class="ghost" id="clearBtn" data-i18n="clearBtn">Clear</button>
+    </div>
+    <div class="fields">
+      <label class="f" id="priceWrap"><span data-i18n="price">Your selling price</span><div class="inp pre"><span class="pre">$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="24.99"></div></label>
+      <div class="f" id="targetWrap" hidden><label for="target" data-i18n="target" style="font-weight:600;font-size:.88rem">Profit I want per sale</label>
+        <div class="target-type"><div class="inp"><input id="target" type="number" inputmode="decimal" step="0.01" placeholder="5"></div>
+          <select id="targetType" aria-label="Target type"><option value="usd" data-i18n="ttUsd">$ per sale</option><option value="pct" data-i18n="ttPct">% margin</option></select></div></div>
+      <label class="f"><span data-i18n="cost">Product cost</span><div class="inp pre"><span class="pre">$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="12.00"></div><small data-i18n="costHint">What your supplier charges you</small></label>
+      <label class="f"><span data-i18n="shipCharged">Shipping you charge the buyer</span><div class="inp pre"><span class="pre">$</span><input id="shipCharged" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small data-i18n="shipChargedHint">0 if you offer free shipping</small></label>
+      <label class="f"><span data-i18n="shipCost">Your shipping cost</span><div class="inp pre"><span class="pre">$</span><input id="shipCost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small data-i18n="shipCostHint">0 if it’s included in your supplier’s price</small></label>
+      <label class="f" id="taxModeWrap"><span data-i18n="taxMode">Buyer’s sales tax</span>
+        <select id="taxMode">
+          <option value="avg" data-i18n="taxAvg">US average (7.53%)</option>
+          <option value="state" data-i18n="taxState">Buyer’s state (average rate)</option>
+          <option value="worst" data-i18n="taxWorst">Worst case – highest US rate (12.63%)</option>
+          <option value="pct" data-i18n="taxPct">I know the rate (%)</option>
+          <option value="amt" data-i18n="taxAmt">I know the amount ($)</option>
+          <option value="none" data-i18n="taxNone">No sales tax (0%)</option>
+        </select><small data-i18n="taxHint">Paid by the buyer, not you. It matters because eBay charges its fee on it too.</small></label>
+      <label class="f" id="taxPctWrap" hidden><span data-i18n="tax">Tax rate</span><div class="inp suf"><span class="suf">%</span><input id="tax" type="number" inputmode="decimal" min="0" step="0.01" value="7.53"></div><small data-i18n="taxPctHint">0% to about 10%, depending on the buyer’s state</small></label>
+      <label class="f" id="taxStateWrap" hidden><span data-i18n="taxStateLbl">Buyer’s state</span><select id="taxStateSel"></select><small data-i18n="taxStateHint">State + average local rate, July 2026</small></label>
+      <label class="f" id="taxAmtWrap" hidden><span data-i18n="taxAmtLbl">Tax amount</span><div class="inp pre"><span class="pre">$</span><input id="taxAmt" type="number" inputmode="decimal" min="0" step="0.01"></div><small data-i18n="taxAmtHint">In your order’s fee details, under “Fees based on”</small></label>
+    </div>
+    <p class="hint" id="taxNoteP" data-i18n-html="taxNote">The buyer’s sales tax depends on where they live, so eBay’s fee changes a little with every sale. Rates from <a href="https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/" target="_blank" rel="noopener">Tax Foundation, July 2026</a>: the 7.53% national average and every state’s rate.</p>
+    <p class="hint" id="noTaxP" hidden data-i18n="noTaxNote">US sales tax only applies to buyers in the US, so it’s not included here.</p>
+  </fieldset>
+
+  <details class="adv" id="adv">
+    <summary><span data-i18n="advTitle">Advanced settings</span><small data-i18n="advSub">eBay category, ads, store, how you get paid, extra costs</small></summary>
+    <fieldset>
+      <legend data-i18n="legEbay">eBay options</legend>
+      <div class="fields">
+        <label class="f"><span data-i18n="cat">Category</span>
+          <select id="cat">
+            <option value="most" data-i18n="catMost">Most categories</option>
+            <option value="shoes" data-i18n="catShoes">Athletic shoes</option>
+            <option value="watches" data-i18n="catWatches">Watches, parts &amp; accessories</option>
+            <option value="custom" data-i18n="catCustom">Other – enter my own rate</option>
+          </select>
+        </label>
+        <label class="f" id="customRateWrap" hidden><span data-i18n="customRate">eBay selling fee rate</span><div class="inp suf"><span class="suf">%</span><input id="customRate" type="number" inputmode="decimal" min="0" step="0.01" value="13.6"></div></label>
+        <label class="f"><span data-i18n="ads">Do you pay eBay to promote your listing?</span><div class="inp suf"><span class="suf">%</span><input id="ads" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div><small data-i18n="adsHint">Your “Promoted Listings” ad rate. 0 if you don’t promote.</small></label>
+      </div>
+      <label class="check"><input type="checkbox" id="store"><span><span data-i18n="store">I have an eBay Store (Basic or higher)</span><small data-i18n="storeHint">Lowers the fee in most categories. Leave it off with a Starter store: it pays the same rate as no store.</small></span></label>
+      <label class="check"><input type="checkbox" id="below"><span><span data-i18n="below">My account is rated “Below Standard”</span><small data-i18n="belowHint">A penalty for poor seller performance: eBay adds 6 points to its fee (7 after four months in a row)</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="legIntl">How you get paid</legend>
+      <p class="hint" data-i18n="intlHint">If you live outside the US, part of your payout disappears before it reaches your bank. Rates vary by country, so every number here is editable.</p>
+      <div class="fields">
+        <label class="f"><span data-i18n="payout">Where eBay deposits your money</span>
+          <select id="payout">
+            <option value="us" data-i18n="payUs">US bank account (free)</option>
+            <option value="usExpress" data-i18n="payUsExpress">US debit card, express payout ($2 per payout)</option>
+            <option value="local" data-i18n="payLocal">Bank account in my country</option>
+            <option value="payoneer" data-i18n="payPayoneer">Payoneer (USD), then to my bank</option>
+            <option value="custom" data-i18n="payCustom">Other – enter my own</option>
+          </select><small data-i18n="payoutHint">eBay doesn’t send payouts to PayPal.</small>
+        </label>
+        <label class="f"><span data-i18n="ebayFx">eBay currency conversion</span><div class="inp suf"><span class="suf">%</span><input id="ebayFx" type="number" inputmode="decimal" min="0" step="0.1" value="0"></div><small data-i18n="ebayFxHint">Only if eBay converts your payout: 3.75% Latin America, 3.25% most others</small></label>
+        <label class="f"><span data-i18n="recv">Receiving fee</span><div class="inp suf"><span class="suf">%</span><input id="recv" type="number" inputmode="decimal" min="0" step="0.1" value="0"></div></label>
+        <label class="f"><span data-i18n="minRecv">Minimum receiving fee</span><div class="inp pre"><span class="pre">$</span><input id="minRecv" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div><small data-i18n="minRecvHint">Payoneer charges 1% with a $1 minimum per payout</small></label>
+        <label class="f"><span data-i18n="payoutSales">Sales per eBay payout</span><input id="payoutSales" type="number" inputmode="numeric" min="1" step="1" value="1"><small data-i18n="payoutSalesHint">1 if eBay pays you daily and you sell little</small></label>
+        <label class="f"><span data-i18n="fx">Conversion to your currency</span><div class="inp suf"><span class="suf">%</span><input id="fx" type="number" inputmode="decimal" min="0" step="0.1" value="0"></div><small data-i18n="fxHint">Charged when converting to your currency (Payoneer: 1.2%–4%)</small></label>
+        <label class="f"><span data-i18n="wd">Fee per withdrawal</span><div class="inp pre"><span class="pre">$</span><input id="wd" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></label>
+        <label class="f"><span data-i18n="wdSales">Sales per withdrawal</span><input id="wdSales" type="number" inputmode="numeric" min="1" step="1" value="10"><small data-i18n="wdSalesHint">The fixed fee is shared across them</small></label>
+      </div>
+      <div class="fields">
+        <label class="f"><span data-i18n="cur">Your currency</span><input id="cur" type="text" maxlength="5" data-i18n-ph="curPh" placeholder="e.g. GTQ, MXN, COP"></label>
+        <label class="f"><span data-i18n="rate">1 USD equals</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.0001" data-i18n-ph="ratePh" placeholder="e.g. 7.70"><small data-i18n="rateHint">Shows your profit in your currency</small></label>
+      </div>
+    </fieldset>
+    <fieldset class="extra">
+      <legend data-i18n="legExtra">Extra costs</legend>
+      <p class="hint" data-i18n="extraHint">Packaging, apps, sales tax your supplier charges you, returns… add anything that comes out of each sale.</p>
+      <div id="xlist"></div>
+      <button type="button" class="add-btn" id="addX" data-i18n="addX">+ Add a cost</button>
+    </fieldset>
+  </details>
+</div>
+
+<aside class="receipt-col" aria-live="polite">
+  <div class="receipt" id="receipt">
+    <h2 data-i18n="rTitle">Where the money goes</h2>
+    <p class="sub" data-i18n="rSub">One sale, from the buyer’s card to your bank</p>
+    <p class="empty-receipt" id="emptyReceipt" data-i18n="emptyState">Enter your selling price and product cost to see your profit.</p>
+    <div id="result">
+      <div id="targetOut" class="target-out" hidden></div>
+      <div id="lines"></div>
+      <div class="net">
+        <div class="lbl" data-i18n="netLbl">Net profit per sale</div>
+        <div class="big" id="net">$0.00</div>
+        <div class="local" id="netLocal"></div>
+        <span class="verdict" id="verdict"></span>
+        <span class="vnote" data-i18n="vNote">Guide only: under 10% margin is risky, 10–20% is thin, over 20% is healthy.</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b id="margin">–</b><span data-i18n="kMargin">Margin</span></div>
+        <div class="kpi"><b id="roi">–</b><span data-i18n="kRoi">Return on cost</span></div>
+        <div class="kpi"><b id="be">–</b><span data-i18n="kBe">Break-even price</span></div>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3 data-i18n="ctaH">Doing this one sale at a time?</h3>
+    <p data-i18n="ctaP">The Reseller Profit Tracker for Google Sheets does this math for every sale automatically, plus your inventory, monthly profit and payouts in your own currency. One-time purchase that runs in Google Sheets, so you don’t need Excel or any subscription.</p>
+    <a class="btn" id="ctaLink" href="https://resellerledger.gumroad.com/l/reseller-tracker" target="_blank" rel="noopener" data-i18n="ctaBtn">Get the tracker</a>
+  </div>
+  <p class="freebie" data-i18n-html="freebie">Free: <a href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">the eBay hidden costs checklist</a> – 20 costs sellers forget to price in.</p>
+</aside>
+</div>
+
+<section class="faq">
+  <h2 data-i18n="faqH">eBay fees in 2026, briefly</h2>
+  <details><summary data-i18n="q1">How much does eBay take from a sale?</summary><p data-i18n="a1">For most US categories, eBay charges a final value fee of 13.6% of the total sale up to $7,500 (2.35% above that), plus $0.30 per order for sales of $10 or less and $0.40 above $10. Stores at the Basic level or higher pay 12.7% in most categories.</p></details>
+  <details><summary data-i18n="q2">Does eBay charge its fee on shipping and sales tax?</summary><p data-i18n="a2">Yes. The final value fee is calculated on the total the buyer pays, including the shipping you charge and the sales tax. That’s why “free shipping” built into your price costs the same fee as charging it separately.</p></details>
+  <details><summary data-i18n="q3">Who pays eBay’s international fee?</summary><p data-i18n="a3">Always the seller, never the buyer. It applies when the buyer lives outside the country where the seller’s account is registered. A seller in Latin America selling to a US buyer pays 1.55%. A US seller selling to a US buyer pays nothing, and pays 1.65% when selling to a buyer outside the US. On top of that, services like Payoneer can charge a receiving fee, a conversion markup and a fee per withdrawal.</p></details>
+  <details><summary data-i18n="q6">Why does eBay’s fee change from sale to sale?</summary><p data-i18n="a6">eBay calculates its fee on the total the buyer pays, including sales tax, and that tax depends on the buyer’s state and city: from 0% in Delaware, Montana, New Hampshire and Oregon up to 12.63% in parts of Arkansas. On a $20 sale, the difference between those extremes is under 40 cents in fees.</p></details>
+  <details><summary data-i18n="q4">How do I find the right price for the profit I want?</summary><p data-i18n="a4">Switch to “Find my price”, enter the profit you want in dollars or as a margin, and the calculator works backwards through every fee and cost to give you the listing price.</p></details>
+  <details><summary data-i18n="q5">Are these numbers exact?</summary><p data-i18n="a5">They are estimates based on eBay’s published US fee schedule. Some categories, promotions and account situations change the final amount, so always compare with your eBay and payout statements.</p></details>
+</section>
+</main>
+
+<footer class="wrap" data-i18n="footer">Estimates only. Not affiliated with eBay Inc. or Payoneer. eBay is a trademark of eBay Inc. Fee rates checked December 2026.</footer>
+
+<div class="mbar" aria-hidden="true"><span data-i18n="netLbl">Net profit per sale</span><span class="mnet" id="mnet">–</span></div>
+
+<script>
+(function(){
+  const I18N = {
+    en:{
+      title:"eBay Fee & Profit Calculator 2026 – for international sellers",
+      metaDesc:"Free eBay fee calculator updated for 2026. See your real profit after eBay fees, the international fee, promoted listings, Payoneer, currency conversion and your own costs.",
+      langBtn:"Spanish", langAria:"Ver en español",
+      h1:"What actually reaches your bank from an eBay sale",
+      heroP:"Most eBay calculators stop at the fee. This one follows the money all the way: eBay fees, ads, getting paid abroad, currency conversion and the costs only you know about.",
+      verified:'US fee rates checked December 2026 against <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" target="_blank" rel="noopener">eBay’s official fee page</a>.',
+      s1Title:"1. About you", live:"Where do you live?",
+      lvUS:"United States", lvMX:"Mexico", lvGT:"Guatemala", lvCO:"Colombia", lvLATAM:"Another Latin American country", lvROW:"Africa or another country",
+      lvEEU:"Eastern Europe & Balkans (outside the EU)", lvAPAC:"Rest of Asia-Pacific", lvJP:"Japan", lvKR:"South Korea", lvIN:"India", lvNZ:"New Zealand", lvOther:"My country isn’t listed",
+      liveHint:"This decides eBay’s international fee and how you get paid.",
+      buyers:"Where are your buyers?", byUS:"In the United States", byHome:"In my own country", byOther:"In other countries", buyersHint:"Most eBay buyers are in the US.",
+      customIntl:"International fee for my country",
+      customIntlHint:'Find it on <a href="https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224" target="_blank" rel="noopener">eBay’s international fees page</a>.',
+      exNone:"No international fee: you and your buyers are in the same country.",
+      exPays:r=>`International fee: ${r}. You pay it as the seller, because your buyers live outside your country.`,
+      exCustom:"Enter your country’s international fee. You pay it as the seller when your buyers live outside your country.",
+      siteNote:"Fees are for ebay.com, eBay’s US site. Selling on eBay UK, Germany, Australia or other eBay sites uses different fees.",
+      s2Title:"2. The sale", modeAria:"Calculator mode", modeProfit:"Find my profit", modePrice:"Find my price",
+      exampleBtn:"Try an example", clearBtn:"Clear",
+      price:"Your selling price", target:"Profit I want", ttUsd:"$ per sale", ttPct:"% margin",
+      cost:"Product cost", costHint:"What your supplier charges you",
+      shipCharged:"Shipping you charge the buyer", shipChargedHint:"0 if you offer free shipping",
+      shipCost:"Your shipping cost", shipCostHint:"0 if it’s included in your supplier’s price",
+      taxMode:"Buyer’s sales tax", taxAvg:"US average (7.53%)", taxState:"Buyer’s state (average rate)", taxWorst:"Worst case – highest US rate (12.63%)",
+      taxPct:"I know the rate (%)", taxAmt:"I know the amount ($)", taxNone:"No sales tax (0%)",
+      taxHint:"Paid by the buyer, not you. It matters because eBay charges its fee on it too.",
+      tax:"Tax rate", taxPctHint:"0% to about 10%, depending on the buyer’s state",
+      taxStateLbl:"Buyer’s state", taxStateHint:"State + average local rate, July 2026",
+      taxAmtLbl:"Tax amount", taxAmtHint:"In your order’s fee details, under “Fees based on”",
+      taxNote:'The buyer’s sales tax depends on where they live, so eBay’s fee changes a little with every sale. Rates from <a href="https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/" target="_blank" rel="noopener">Tax Foundation, July 2026</a>: the 7.53% national average and every state’s rate.',
+      noTaxNote:"US sales tax only applies to buyers in the US, so it’s not included here.",
+      advTitle:"Advanced settings", advSub:"eBay category, ads, store, how you get paid, extra costs",
+      legEbay:"eBay options", cat:"Category", catMost:"Most categories", catShoes:"Athletic shoes", catWatches:"Watches, parts & accessories", catCustom:"Other – enter my own rate",
+      customRate:"eBay selling fee rate", ads:"Do you pay eBay to promote your listing?", adsHint:"Your “Promoted Listings” ad rate. 0 if you don’t promote.",
+      store:"I have an eBay Store (Basic or higher)", storeHint:"Lowers the fee in most categories. Leave it off with a Starter store: it pays the same rate as no store.",
+      below:"My account is rated “Below Standard”", belowHint:"A penalty for poor seller performance: eBay adds 6 points to its fee (7 after four months in a row)",
+      legIntl:"How you get paid", intlHint:"If you live outside the US, part of your payout disappears before it reaches your bank. Rates vary by country, so every number here is editable.",
+      payout:"Where eBay deposits your money", payUs:"US bank account (free)", payUsExpress:"US debit card, express payout ($2 per payout)", payLocal:"Bank account in my country",
+      payPayoneer:"Payoneer (USD), then to my bank", payCustom:"Other – enter my own", payoutHint:"eBay doesn’t send payouts to PayPal.",
+      ebayFx:"eBay currency conversion", ebayFxHint:"Only if eBay converts your payout: 3.75% Latin America, 3.25% most others",
+      recv:"Receiving fee", minRecv:"Minimum receiving fee", minRecvHint:"Payoneer charges 1% with a $1 minimum per payout",
+      payoutSales:"Sales per eBay payout", payoutSalesHint:"1 if eBay pays you daily and you sell little",
+      fx:"Conversion to your currency", fxHint:"Charged when converting to your currency (Payoneer: 1.2%–4%)",
+      wd:"Fee per withdrawal", wdSales:"Sales per withdrawal", wdSalesHint:"The fixed fee is shared across them",
+      cur:"Your currency", curPh:"e.g. GTQ, MXN, COP", rate:"1 USD equals", ratePh:"e.g. 7.70", rateHint:"Shows your profit in your currency",
+      legExtra:"Extra costs", extraHint:"Packaging, apps, sales tax your supplier charges you, returns… add anything that comes out of each sale.", addX:"+ Add a cost",
+      rTitle:"Where the money goes", rSub:"One sale, from the buyer’s card to your bank",
+      emptyState:"Enter your selling price and product cost to see your profit.",
+      emptyTarget:"Enter the profit you want and your product cost to see your price.",
+      netLbl:"Net profit per sale", kMargin:"Margin", kRoi:"Return on cost", kBe:"Break-even price",
+      vLoss:"Loss – you lose money on this sale", vRisky:"Risky margin", vThin:"Thin margin", vHealthy:"Healthy margin",
+      vNote:"Guide only: under 10% margin is risky, 10–20% is thin, over 20% is healthy.",
+      lBuyer:"Buyer pays you (item + shipping)", lTax:"Sales tax – paid by the buyer, sent to the state by eBay",
+      gEbay:"eBay", lFvf:"eBay selling fee", lPerOrder:"Fee per order", lPenalty:"Below Standard penalty", lAds:"Promoted listing", lIntl:"International fee", lPayout:"eBay pays you",
+      gPaid:"Getting paid", lEbayFx:"eBay currency conversion", lRecv:"Receiving fee", lFx:"Conversion to your currency", lWd:"Withdrawal fee (your share)", lBank:"Reaches your bank",
+      gCosts:"Your costs", lCost:"Product cost", lShipCost:"Your shipping cost", extraDefault:"Extra cost",
+      targetNo:"That profit isn’t reachable with these costs. Lower the target or your costs.",
+      targetYes:(p,t,ship)=>`List the item at<b>${p}</b>to make ${t}${ship ? " (plus " + ship + " shipping)" : ""}.`,
+      perSale:" per sale", marginOf:m=>` (${m} margin)`,
+      localCur:"local currency",
+      sItem:"Product cost", sShip:"Shipping", sFees:"eBay fees", sAds:"Ads", sPaid:"Getting paid", sExtra:"Extra costs", sProfit:"Profit",
+      xNamePh:"Name, e.g. Packaging", xNameAria:"Cost name", xAmtAria:"Amount", xTypeAria:"How it’s charged",
+      xFixed:"$ per sale", xPctSale:"% of sale price", xPctCost:"% of product cost", xRemove:"Remove this cost",
+      empty:"No extra costs yet. Add one to include it in your profit.",
+      ctaH:"Doing this one sale at a time?",
+      ctaP:"The Reseller Profit Tracker for Google Sheets does this math for every sale automatically, plus your inventory, monthly profit and payouts in your own currency. One-time purchase that runs in Google Sheets, so you don’t need Excel or any subscription.",
+      ctaBtn:"Get the tracker",
+      ctaUrl:"https://resellerledger.gumroad.com/l/reseller-tracker",
+      freebie:'Free: <a href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">the eBay hidden costs checklist</a> – 20 costs sellers forget to price in.',
+      faqH:"eBay fees in 2026, briefly",
+      q1:"How much does eBay take from a sale?",
+      a1:"For most US categories, eBay charges a final value fee of 13.6% of the total sale up to $7,500 (2.35% above that), plus $0.30 per order for sales of $10 or less and $0.40 above $10. Stores at the Basic level or higher pay 12.7% in most categories.",
+      q2:"Does eBay charge its fee on shipping and sales tax?",
+      a2:"Yes. The final value fee is calculated on the total the buyer pays, including the shipping you charge and the sales tax. That’s why “free shipping” built into your price costs the same fee as charging it separately.",
+      q3:"Who pays eBay’s international fee?",
+      a3:"Always the seller, never the buyer. It applies when the buyer lives outside the country where the seller’s account is registered. A seller in Latin America selling to a US buyer pays 1.55%. A US seller selling to a US buyer pays nothing, and pays 1.65% when selling to a buyer outside the US. On top of that, services like Payoneer can charge a receiving fee, a conversion markup and a fee per withdrawal.",
+      q4:"How do I find the right price for the profit I want?",
+      a4:"Switch to “Find my price”, enter the profit you want in dollars or as a margin, and the calculator works backwards through every fee and cost to give you the listing price.",
+      q5:"Are these numbers exact?",
+      a5:"They are estimates based on eBay’s published US fee schedule. Some categories, promotions and account situations change the final amount, so always compare with your eBay and payout statements.",
+      q6:"Why does eBay’s fee change from sale to sale?",
+      a6:"eBay calculates its fee on the total the buyer pays, including sales tax, and that tax depends on the buyer’s state and city: from 0% in Delaware, Montana, New Hampshire and Oregon up to 12.63% in parts of Arkansas. On a $20 sale, the difference between those extremes is under 40 cents in fees.",
+      footer:"Estimates only. Not affiliated with eBay Inc. or Payoneer. eBay is a trademark of eBay Inc. Fee rates checked December 2026."
+    },
+    es:{
+      title:"Calculadora de comisiones y ganancia de eBay 2026 – para vendedores internacionales",
+      metaDesc:"Calculadora gratuita de comisiones de eBay actualizada a 2026. Mira tu ganancia real después de las comisiones de eBay, la comisión internacional, los anuncios, Payoneer, la conversión de moneda y tus propios costos.",
+      langBtn:"English", langAria:"View in English",
+      h1:"Lo que de verdad llega a tu banco por una venta en eBay",
+      heroP:"La mayoría de calculadoras de eBay se quedan en la comisión. Esta sigue el dinero hasta el final: comisiones de eBay, anuncios, cobrar desde el extranjero, conversión de moneda y los costos que solo tú conoces.",
+      verified:'Tarifas de EE. UU. verificadas en diciembre de 2026 con la <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" target="_blank" rel="noopener">página oficial de comisiones de eBay</a>.',
+      s1Title:"1. Sobre ti", live:"¿Dónde vives?",
+      lvUS:"Estados Unidos", lvMX:"México", lvGT:"Guatemala", lvCO:"Colombia", lvLATAM:"Otro país de Latinoamérica", lvROW:"África u otro país",
+      lvEEU:"Europa del Este y Balcanes (fuera de la UE)", lvAPAC:"Resto de Asia-Pacífico", lvJP:"Japón", lvKR:"Corea del Sur", lvIN:"India", lvNZ:"Nueva Zelanda", lvOther:"Mi país no está en la lista",
+      liveHint:"Esto define la comisión internacional de eBay y cómo cobras tu dinero.",
+      buyers:"¿Dónde están tus compradores?", byUS:"En Estados Unidos", byHome:"En mi propio país", byOther:"En otros países", buyersHint:"La mayoría de compradores de eBay están en EE. UU.",
+      customIntl:"Comisión internacional de mi país",
+      customIntlHint:'Búscala en la <a href="https://www.ebay.com/help/selling/fees-credits-invoices/international-fees-ebay-global-sellers?id=5224" target="_blank" rel="noopener">página de comisiones internacionales de eBay</a>.',
+      exNone:"Sin comisión internacional: tú y tus compradores están en el mismo país.",
+      exPays:r=>`Comisión internacional: ${r}. La pagas tú como vendedor, porque tus compradores viven fuera de tu país.`,
+      exCustom:"Ingresa la comisión internacional de tu país. La pagas tú como vendedor cuando tus compradores viven fuera de tu país.",
+      siteNote:"Las tarifas son las de ebay.com, el sitio de eBay en EE. UU. Vender en eBay Reino Unido, Alemania, Australia u otros sitios de eBay tiene otras tarifas.",
+      s2Title:"2. La venta", modeAria:"Modo de la calculadora", modeProfit:"Calcular mi ganancia", modePrice:"Calcular mi precio",
+      exampleBtn:"Probar con un ejemplo", clearBtn:"Limpiar",
+      price:"Tu precio de venta", target:"Ganancia que quiero", ttUsd:"$ por venta", ttPct:"% de margen",
+      cost:"Costo del producto", costHint:"Lo que te cobra tu proveedor",
+      shipCharged:"Envío que le cobras al comprador", shipChargedHint:"0 si ofreces envío gratis",
+      shipCost:"Tu costo de envío", shipCostHint:"0 si ya viene incluido en el precio de tu proveedor",
+      taxMode:"Impuesto de venta del comprador", taxAvg:"Promedio de EE. UU. (7.53%)", taxState:"Estado del comprador (tasa promedio)", taxWorst:"Peor escenario – tasa más alta de EE. UU. (12.63%)",
+      taxPct:"Conozco la tasa (%)", taxAmt:"Conozco el monto ($)", taxNone:"Sin impuesto (0%)",
+      taxHint:"Lo paga el comprador, no tú. Importa porque eBay también cobra su comisión sobre él.",
+      tax:"Tasa de impuesto", taxPctHint:"De 0% a cerca de 10%, según el estado del comprador",
+      taxStateLbl:"Estado del comprador", taxStateHint:"Tasa estatal + promedio local, julio 2026",
+      taxAmtLbl:"Monto del impuesto", taxAmtHint:"En los detalles de la tarifa de tu orden, bajo “Tarifas basadas en”",
+      taxNote:'El impuesto del comprador depende de dónde vive, así que la comisión de eBay cambia un poco en cada venta. Tasas de <a href="https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/" target="_blank" rel="noopener">Tax Foundation, julio 2026</a>: el promedio nacional de 7.53% y la tasa de cada estado.',
+      noTaxNote:"El impuesto de venta de EE. UU. solo aplica a compradores en EE. UU., así que no se incluye aquí.",
+      advTitle:"Ajustes avanzados", advSub:"Categoría de eBay, anuncios, tienda, cómo cobras tu dinero, costos adicionales",
+      legEbay:"Opciones de eBay", cat:"Categoría", catMost:"La mayoría de categorías", catShoes:"Tenis deportivos", catWatches:"Relojes, partes y accesorios", catCustom:"Otra – ingresar mi propia tarifa",
+      customRate:"Tarifa de comisión de eBay", ads:"¿Le pagas a eBay para promocionar tu anuncio?", adsHint:"Tu tarifa de “Promoted Listings”. 0 si no promocionas.",
+      store:"Tengo una tienda eBay (Basic o superior)", storeHint:"Baja la comisión en la mayoría de categorías. No la marques si tienes la tienda Starter: paga lo mismo que sin tienda.",
+      below:"Mi cuenta tiene calificación “Below Standard”", belowHint:"Una penalización por bajo desempeño: eBay suma 6 puntos a su comisión (7 después de cuatro meses seguidos)",
+      legIntl:"Cómo cobras tu dinero", intlHint:"Si vives fuera de EE. UU., parte de tu pago desaparece antes de llegar a tu banco. Las tarifas cambian según el país, así que todos los números se pueden editar.",
+      payout:"Dónde te deposita eBay", payUs:"Cuenta bancaria de EE. UU. (gratis)", payUsExpress:"Tarjeta de débito de EE. UU., pago exprés ($2 por pago)", payLocal:"Cuenta bancaria en mi país",
+      payPayoneer:"Payoneer (USD) y luego a mi banco", payCustom:"Otro – ingresar el mío", payoutHint:"eBay no deposita en PayPal.",
+      ebayFx:"Conversión de moneda de eBay", ebayFxHint:"Solo si eBay convierte tu pago: 3.75% Latinoamérica, 3.25% la mayoría de países",
+      recv:"Comisión por recibir", minRecv:"Comisión mínima por recibir", minRecvHint:"Payoneer cobra 1% con un mínimo de $1 por pago",
+      payoutSales:"Ventas por pago de eBay", payoutSalesHint:"1 si eBay te paga a diario y vendes poco",
+      fx:"Conversión a tu moneda", fxHint:"Se cobra al convertir a tu moneda (Payoneer: 1.2%–4%)",
+      wd:"Comisión por retiro", wdSales:"Ventas por retiro", wdSalesHint:"La comisión fija se reparte entre ellas",
+      cur:"Tu moneda", curPh:"ej. GTQ, MXN, COP", rate:"1 USD equivale a", ratePh:"ej. 7.70", rateHint:"Muestra tu ganancia en tu moneda",
+      legExtra:"Costos adicionales", extraHint:"Empaque, apps, impuesto que te cobra tu proveedor, devoluciones… agrega todo lo que sale de cada venta.", addX:"+ Agregar un costo",
+      rTitle:"A dónde se va el dinero", rSub:"Una venta, desde la tarjeta del comprador hasta tu banco",
+      emptyState:"Ingresa tu precio de venta y el costo del producto para ver tu ganancia.",
+      emptyTarget:"Ingresa la ganancia que quieres y el costo del producto para ver tu precio.",
+      netLbl:"Ganancia neta por venta", kMargin:"Margen", kRoi:"Retorno sobre costo", kBe:"Precio de equilibrio",
+      vLoss:"Pérdida – pierdes dinero en esta venta", vRisky:"Margen arriesgado", vThin:"Margen justo", vHealthy:"Margen sano",
+      vNote:"Solo como guía: menos de 10% de margen es arriesgado, de 10% a 20% es justo y más de 20% es sano.",
+      lBuyer:"El comprador te paga (artículo + envío)", lTax:"Impuesto de venta – lo paga el comprador y eBay lo entrega al estado",
+      gEbay:"eBay", lFvf:"Comisión de eBay por vender", lPerOrder:"Cargo por orden", lPenalty:"Penalización Below Standard", lAds:"Anuncio promocionado", lIntl:"Comisión internacional", lPayout:"eBay te deposita",
+      gPaid:"Cobrar tu dinero", lEbayFx:"Conversión de moneda de eBay", lRecv:"Comisión por recibir", lFx:"Conversión a tu moneda", lWd:"Comisión por retiro (tu parte)", lBank:"Llega a tu banco",
+      gCosts:"Tus costos", lCost:"Costo del producto", lShipCost:"Tu costo de envío", extraDefault:"Costo adicional",
+      targetNo:"Esa ganancia no se puede alcanzar con estos costos. Baja la meta o tus costos.",
+      targetYes:(p,t,ship)=>`Publica el artículo a<b>${p}</b>para ganar ${t}${ship ? " (más " + ship + " de envío)" : ""}.`,
+      perSale:" por venta", marginOf:m=>` (${m} de margen)`,
+      localCur:"moneda local",
+      sItem:"Costo del producto", sShip:"Envío", sFees:"Comisiones de eBay", sAds:"Anuncios", sPaid:"Cobrar", sExtra:"Costos adicionales", sProfit:"Ganancia",
+      xNamePh:"Nombre, ej. Empaque", xNameAria:"Nombre del costo", xAmtAria:"Monto", xTypeAria:"Cómo se cobra",
+      xFixed:"$ por venta", xPctSale:"% del precio de venta", xPctCost:"% del costo del producto", xRemove:"Quitar este costo",
+      empty:"Todavía no hay costos adicionales. Agrega uno para incluirlo en tu ganancia.",
+      ctaH:"¿Haces esto venta por venta?",
+      ctaP:"El Reseller Profit Tracker para Google Sheets hace este cálculo automáticamente para todas tus ventas, además de tu inventario, tu ganancia mensual y tus pagos en tu propia moneda. Es un pago único y funciona en Google Sheets, así que no necesitas Excel ni suscripciones.",
+      ctaBtn:"Obtener el tracker",
+      ctaUrl:"https://resellerledger.gumroad.com/l/tracker-ganancias-ebay",
+      freebie:'Gratis: <a href="https://resellerledger.gumroad.com/l/costos-ocultos-ebay" target="_blank" rel="noopener">la checklist de costos ocultos de eBay</a> – 20 costos que los vendedores olvidan incluir en su precio.',
+      faqH:"Las comisiones de eBay en 2026, en corto",
+      q1:"¿Cuánto se queda eBay de una venta?",
+      a1:"En la mayoría de categorías de EE. UU., eBay cobra una comisión final de 13.6% del total de la venta hasta $7,500 (2.35% sobre lo que pase de ahí), más $0.30 por orden en ventas de $10 o menos y $0.40 arriba de $10. Con tienda eBay Basic o superior se paga 12.7% en la mayoría de categorías.",
+      q2:"¿eBay cobra comisión sobre el envío y el impuesto?",
+      a2:"Sí. La comisión final se calcula sobre el total que paga el comprador, incluido el envío que cobras y el impuesto de venta. Por eso meter el “envío gratis” en tu precio cuesta la misma comisión que cobrarlo aparte.",
+      q3:"¿Quién paga la comisión internacional de eBay?",
+      a3:"Siempre el vendedor, nunca el comprador. Aplica cuando el comprador vive fuera del país donde está registrada la cuenta del vendedor. Un vendedor en Latinoamérica que vende a un comprador en EE. UU. paga 1.55%. Un vendedor de EE. UU. que vende a un comprador de EE. UU. no paga nada, y paga 1.65% si vende a alguien fuera de EE. UU. Además, servicios como Payoneer pueden cobrar una comisión por recibir, un recargo de conversión y una comisión por retiro.",
+      q4:"¿Cómo encuentro el precio correcto para la ganancia que quiero?",
+      a4:"Cambia a “Calcular mi precio”, ingresa la ganancia que quieres en dólares o como margen, y la calculadora hace el cálculo al revés, pasando por cada comisión y costo, para darte el precio de publicación.",
+      q5:"¿Estos números son exactos?",
+      a5:"Son estimaciones basadas en las tarifas publicadas por eBay para EE. UU. Algunas categorías, promociones y situaciones de cuenta cambian el monto final, así que compara siempre con tus estados de cuenta de eBay y de tu servicio de pagos.",
+      q6:"¿Por qué la comisión de eBay cambia de una venta a otra?",
+      a6:"eBay calcula su comisión sobre el total que paga el comprador, incluido el impuesto de venta, y ese impuesto depende del estado y la ciudad del comprador: desde 0% en Delaware, Montana, New Hampshire y Oregón hasta 12.63% en partes de Arkansas. En una venta de $20, la diferencia entre esos extremos es de menos de 40 centavos en comisiones.",
+      footer:"Solo estimaciones. Sin relación con eBay Inc. ni Payoneer. eBay es una marca registrada de eBay Inc. Tarifas verificadas en diciembre de 2026."
+    }
+  };
+
+  // La pagina en / es inglesa y la de /es/ es espanola. En /es/ siempre manda la direccion.
+  const pageLang = document.documentElement.lang === "es" ? "es" : "en";
+  const enUrl = new URL(pageLang === "es" ? "../" : "./", location.href).href;
+  let lang = pageLang;
+  try { if (localStorage.getItem("calcLang") === "es") lang = "es"; } catch(e){}
+  if (location.hash === "#es") lang = "es";
+  if (location.hash === "#en") lang = "en";
+  const t = k => I18N[lang][k];
+
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  const has = id => $(id).value.trim() !== "" && isFinite(parseFloat($(id).value));
+  const money = v => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const pct = v => isFinite(v) ? (v*100).toFixed(1) + "%" : "–";
+  let mode = "profit";
+
+  // International fee by where the seller's account is registered (eBay, Dec 2026)
+  const REGION = {us:0.0165, mx:0.0155, gt:0.0155, co:0.0155, latam:0.0155, row:0.0155, eeu:0.013, apac:0.013, jp:0.0135, kr:0.0145, in:0.017, nz:0.01};
+  const CURRENCY = {mx:"MXN", gt:"GTQ", co:"COP"};
+  const PRESETS = {
+    us:{ebayFx:0,recv:0,minRecv:0,fx:0,wd:0},
+    usExpress:{ebayFx:0,recv:0,minRecv:0,fx:0,wd:2},
+    local:{ebayFx:3.25,recv:0,minRecv:0,fx:0,wd:0},
+    payoneer:{ebayFx:0,recv:1,minRecv:1,fx:1.2,wd:0}
+  };
+  const LATAM = ["mx","gt","co","latam"], LATAM_FX = 3.75;
+  const STATES = [["Alabama",9.46],["Alaska",1.82],["Arizona",8.54],["Arkansas",9.48],["California",9.03],["Colorado",7.89],["Connecticut",6.35],["Delaware",0],["District of Columbia",6.00],["Florida",6.98],["Georgia",7.56],["Hawaii",4.50],["Idaho",6.03],["Illinois",8.98],["Indiana",7.00],["Iowa",6.94],["Kansas",8.71],["Kentucky",6.00],["Louisiana",10.13],["Maine",5.50],["Maryland",6.00],["Massachusetts",6.25],["Michigan",6.00],["Minnesota",8.14],["Mississippi",7.06],["Missouri",8.44],["Montana",0],["Nebraska",6.98],["Nevada",8.24],["New Hampshire",0],["New Jersey",6.60],["New Mexico",7.68],["New York",8.54],["North Carolina",7.10],["North Dakota",7.09],["Ohio",7.29],["Oklahoma",9.06],["Oregon",0],["Pennsylvania",6.34],["Rhode Island",7.00],["South Carolina",7.49],["South Dakota",6.11],["Tennessee",9.61],["Texas",8.20],["Utah",7.42],["Vermont",6.43],["Virginia",5.77],["Washington",9.57],["West Virginia",6.60],["Wisconsin",5.72],["Wyoming",5.39]];
+  $("taxStateSel").innerHTML = STATES.map(([n,r]) => `<option value="${r}">${n} – ${r.toFixed(2)}%</option>`).join("");
+
+  function intlRate(live, buyers){
+    if (live === "us") return buyers === "us" ? 0 : 0.0165;
+    if (buyers === "home") return 0;
+    if (live === "other") return num("customIntl")/100;
+    return REGION[live] || 0;
+  }
+
+  function tiered(base, tiers){
+    let fee = 0, prev = 0;
+    for (const [cap, rate] of tiers){
+      if (base <= prev) break;
+      fee += (Math.min(base, cap) - prev) * rate; prev = cap;
+    }
+    return fee;
+  }
+  function ebayFees(base, s){
+    let fvf, perOrder = base <= 10 ? 0.30 : 0.40;
+    const store = s.store;
+    if (s.cat === "most") fvf = tiered(base, store ? [[2500,.127],[Infinity,.0235]] : [[7500,.136],[Infinity,.0235]]);
+    else if (s.cat === "shoes"){
+      if (base >= 150){ fvf = base * (store ? .07 : .08); perOrder = 0; }
+      else fvf = base * (store ? .127 : .136);
+    } else if (s.cat === "watches") fvf = tiered(base, store ? [[1000,.125],[5000,.04],[Infinity,.03]] : [[1000,.15],[7500,.065],[Infinity,.03]]);
+    else fvf = base * s.customRate;
+    const penalty = s.below ? base * 0.06 : 0;
+    return {fvf, perOrder, penalty};
+  }
+
+  function readState(){
+    const live = $("live").value, buyers = $("buyers").value;
+    return {
+      live, buyers, intl:intlRate(live, buyers),
+      price:num("price"), target:num("target"), targetType:$("targetType").value,
+      ship:num("shipCharged"), cost:num("cost"), shipCost:num("shipCost"),
+      taxMode: buyers === "us" ? $("taxMode").value : "none",
+      tax:num("tax")/100, taxAmt:num("taxAmt"), taxState:(parseFloat($("taxStateSel").value)||0)/100,
+      cat:$("cat").value, customRate:num("customRate")/100, ads:num("ads")/100,
+      store:$("store").checked, below:$("below").checked,
+      ebayFx:num("ebayFx")/100, recv:num("recv")/100, minRecv:num("minRecv"), payoutSales:Math.max(1, num("payoutSales")||1),
+      fx:num("fx")/100, wd:num("wd"), wdSales:Math.max(1, num("wdSales")||1),
+      cur:$("cur").value.trim().toUpperCase(), rate:num("rate"),
+      extras:[...document.querySelectorAll(".xrow")].map(r => ({
+        name:r.querySelector(".xname").value.trim() || t("extraDefault"),
+        val:parseFloat(r.querySelector(".xval").value) || 0,
+        type:r.querySelector(".xtype").value
+      }))
+    };
+  }
+
+  function compute(s, price){
+    const sale = price + s.ship;
+    const taxAmt = s.taxMode === "amt" ? s.taxAmt : s.taxMode === "none" ? 0 :
+      sale * (s.taxMode === "avg" ? 0.0753 : s.taxMode === "state" ? s.taxState : s.taxMode === "worst" ? 0.1263 : s.tax);
+    const base = sale + taxAmt;
+    const f = ebayFees(base, s);
+    const adsFee = base * s.ads;
+    const intlFee = base * s.intl;
+    const payout = sale - f.fvf - f.perOrder - f.penalty - adsFee - intlFee;
+    const ebayFxFee = Math.max(0, payout) * s.ebayFx;
+    const received = payout - ebayFxFee;
+    const recvFee = received > 0 && (s.recv || s.minRecv) ? Math.max(received * s.recv, s.minRecv / s.payoutSales) : 0;
+    const fxFee = Math.max(0, received - recvFee) * s.fx;
+    const wdFee = s.wd / s.wdSales;
+    const bank = received - recvFee - fxFee - wdFee;
+    const extras = s.extras.map(x => ({name:x.name, amt: x.type === "fixed" ? x.val : x.type === "pctSale" ? sale * x.val/100 : s.cost * x.val/100}));
+    const extrasTotal = extras.reduce((a,b)=>a+b.amt,0);
+    const net = bank - s.cost - s.shipCost - extrasTotal;
+    return {price, sale, taxAmt, base, ...f, adsFee, intlFee, ebayFxFee, payout, recvFee, fxFee, wdFee, bank, extras, extrasTotal, net};
+  }
+
+  function solve(s, ok){
+    let lo = 0, hi = 100000;
+    if (!ok(compute(s, hi))) return null;
+    for (let i=0; i<80; i++){ const mid=(lo+hi)/2; if (ok(compute(s, mid))) hi = mid; else lo = mid; }
+    return Math.ceil(hi*100)/100;
+  }
+
+  const line = (label, value, cls) => `<div class="rl ${cls||""}"><span>${label}</span><span class="v">${value}</span></div>`;
+  const neg = v => "−" + money(v);
+  const esc = x => x.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function explainIntl(){
+    const live = $("live").value, buyers = $("buyers").value;
+    $("customIntlWrap").hidden = !(live === "other" && buyers !== "home");
+    const homeOpt = $("buyers").querySelector('option[value="home"]');
+    homeOpt.hidden = live === "us"; homeOpt.disabled = live === "us";
+    if (live === "us" && buyers === "home") $("buyers").value = "us";
+    const el = $("intlExplain");
+    const r = intlRate(live, $("buyers").value);
+    if (live === "other" && $("buyers").value !== "home" && !has("customIntl")){ el.textContent = t("exCustom"); el.className = "step-note"; }
+    else if (r === 0){ el.textContent = t("exNone"); el.className = "step-note ok"; }
+    else { el.textContent = t("exPays")((r*100).toFixed(2) + "%"); el.className = "step-note"; }
+    const usBuyers = $("buyers").value === "us";
+    ["taxModeWrap"].forEach(id => $(id).hidden = !usBuyers);
+    const m = $("taxMode").value;
+    $("taxPctWrap").hidden = !usBuyers || m !== "pct";
+    $("taxAmtWrap").hidden = !usBuyers || m !== "amt";
+    $("taxStateWrap").hidden = !usBuyers || m !== "state";
+    $("taxNoteP").hidden = !usBuyers; $("noTaxP").hidden = usBuyers;
+  }
+
+  function render(){
+    explainIntl();
+    const s = readState();
+    const ready = mode === "profit" ? (has("price")) : (has("target"));
+    $("emptyReceipt").hidden = ready; $("result").hidden = !ready;
+    $("emptyReceipt").textContent = mode === "profit" ? t("emptyState") : t("emptyTarget");
+    if (!ready){ $("mnet").textContent = "–"; return; }
+
+    let price = s.price;
+    const tOut = $("targetOut");
+    if (mode === "price"){
+      const isPct = s.targetType === "pct";
+      const p = solve(s, r => isPct ? (r.sale > 0 && r.net >= r.sale * s.target/100) : r.net >= s.target);
+      tOut.hidden = false;
+      if (p === null){ tOut.innerHTML = t("targetNo"); price = 0; }
+      else {
+        price = p;
+        const goal = isPct ? (s.target.toFixed(1) + "%" + (lang==="es" ? " de margen" : " margin")) : money(s.target) + t("perSale");
+        tOut.innerHTML = t("targetYes")(money(p), goal, s.ship > 0 ? money(s.ship) : "");
+      }
+    } else tOut.hidden = true;
+
+    const r = compute(s, price);
+    let h = line(t("lBuyer"), money(r.sale));
+    if (r.taxAmt > 0) h += line(t("lTax"), money(r.taxAmt), "info");
+    h += `<div class="rl group">${t("gEbay")}</div>`;
+    h += line(t("lFvf"), neg(r.fvf), "neg");
+    if (r.perOrder) h += line(t("lPerOrder"), neg(r.perOrder), "neg");
+    if (r.intlFee) h += line(t("lIntl"), neg(r.intlFee), "neg");
+    if (r.penalty) h += line(t("lPenalty"), neg(r.penalty), "neg");
+    if (r.adsFee) h += line(t("lAds"), neg(r.adsFee), "neg");
+    h += line(t("lPayout"), money(r.payout), "total");
+    if (r.ebayFxFee || r.recvFee || r.fxFee || r.wdFee){
+      h += `<div class="rl group">${t("gPaid")}</div>`;
+      if (r.ebayFxFee) h += line(t("lEbayFx"), neg(r.ebayFxFee), "neg");
+      if (r.recvFee) h += line(t("lRecv"), neg(r.recvFee), "neg");
+      if (r.fxFee) h += line(t("lFx"), neg(r.fxFee), "neg");
+      if (r.wdFee) h += line(t("lWd"), neg(r.wdFee), "neg");
+      h += line(t("lBank"), money(r.bank), "total");
+    }
+    h += `<div class="rl group">${t("gCosts")}</div>`;
+    h += line(t("lCost"), neg(s.cost), "neg");
+    if (s.shipCost) h += line(t("lShipCost"), neg(s.shipCost), "neg");
+    r.extras.forEach(x => { if (x.amt) h += line(esc(x.name), neg(x.amt), "neg"); });
+    $("lines").innerHTML = h;
+
+    $("net").textContent = money(r.net);
+    $("net").className = "big " + (r.net >= 0 ? "pos" : "negv");
+    $("netLocal").textContent = s.rate > 0 && s.cur !== "USD" ? "≈ " + (r.net*s.rate).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}) + " " + (s.cur || t("localCur")) : "";
+    const m = r.sale > 0 ? r.net / r.sale : NaN;
+    const v = $("verdict");
+    if (!isFinite(m)) { v.textContent = ""; v.className = "verdict"; }
+    else if (r.net < 0){ v.textContent = t("vLoss"); v.className = "verdict loss"; }
+    else if (m < 0.10){ v.textContent = t("vRisky"); v.className = "verdict risky"; }
+    else if (m < 0.20){ v.textContent = t("vThin"); v.className = "verdict thin"; }
+    else { v.textContent = t("vHealthy"); v.className = "verdict healthy"; }
+    $("mnet").textContent = money(r.net) + (v.textContent && isFinite(m) ? " · " + pct(m) : "");
+
+    $("margin").textContent = isFinite(m) ? pct(m) : "–";
+    const invested = s.cost + s.shipCost + r.extrasTotal;
+    $("roi").textContent = invested > 0 ? pct(r.net / invested) : "–";
+    const be = solve(s, x => x.net >= 0);
+    $("be").textContent = be === null ? "–" : money(be);
+
+    const segs = [
+      [t("sItem"), s.cost, "--seg1"], [t("sShip"), s.shipCost, "--seg2"],
+      [t("sFees"), r.fvf + r.perOrder + r.penalty + r.intlFee, "--seg3"], [t("sAds"), r.adsFee, "--seg4"],
+      [t("sPaid"), r.ebayFxFee + r.recvFee + r.fxFee + r.wdFee, "--seg5"], [t("sExtra"), r.extrasTotal, "--seg6"],
+      [t("sProfit"), Math.max(0, r.net), "--seg7"]
+    ].filter(x => x[1] > 0.004);
+    const total = segs.reduce((a,b)=>a+b[1],0) || 1;
+    $("bar").innerHTML = segs.map(x => `<i style="width:${(x[1]/total*100).toFixed(2)}%;background:var(${x[2]})"></i>`).join("");
+    $("legend").innerHTML = segs.map(x => `<span style="--c:var(${x[2]})">${x[0]} ${Math.round(x[1]/total*100)}%</span>`).join("");
+  }
+
+  // Extra cost rows
+  function labelRow(row){
+    row.querySelector(".xname").placeholder = t("xNamePh");
+    row.querySelector(".xname").setAttribute("aria-label", t("xNameAria"));
+    row.querySelector(".xval").setAttribute("aria-label", t("xAmtAria"));
+    const sel = row.querySelector(".xtype");
+    sel.setAttribute("aria-label", t("xTypeAria"));
+    sel.options[0].textContent = t("xFixed"); sel.options[1].textContent = t("xPctSale"); sel.options[2].textContent = t("xPctCost");
+    row.querySelector(".icon-btn").setAttribute("aria-label", t("xRemove"));
+  }
+  function addRow(){
+    const row = document.createElement("div");
+    row.className = "xrow";
+    row.innerHTML = `<input class="xname" type="text"><input class="xval" type="number" inputmode="decimal" step="0.01" min="0">
+      <select class="xtype"><option value="fixed"></option><option value="pctSale"></option><option value="pctCost"></option></select>
+      <button type="button" class="icon-btn">×</button>`;
+    row.querySelector(".icon-btn").addEventListener("click", () => { row.remove(); emptyState(); render(); });
+    labelRow(row);
+    $("xlist").appendChild(row);
+    emptyState();
+    return row;
+  }
+  function emptyState(){
+    const list = $("xlist");
+    const hasRow = list.querySelector(".xrow");
+    let e = list.querySelector(".empty");
+    if (!hasRow && !e){ e = document.createElement("p"); e.className = "empty"; list.appendChild(e); }
+    if (e) e.textContent = t("empty");
+    if (hasRow && e) e.remove();
+  }
+  $("addX").addEventListener("click", () => { addRow().querySelector(".xname").focus(); render(); });
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    const md = document.querySelector('meta[name="description"]'); if (md) md.content = t("metaDesc");
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    $("ctaLink").href = t("ctaUrl");
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    $("langBtn").setAttribute("aria-label", t("langAria"));
+    document.querySelectorAll(".xrow").forEach(labelRow);
+    emptyState();
+    render();
+  }
+  $("langBtn").addEventListener("click", () => {
+    lang = lang === "en" ? "es" : "en";
+    try { localStorage.setItem("calcLang", lang); } catch(e){}
+    try { history.replaceState(null, "", lang === "es" ? enUrl + "es/" : enUrl); } catch(e){}
+    applyLang();
+  });
+
+  function setMode(m){
+    mode = m;
+    $("modeProfit").setAttribute("aria-pressed", m === "profit");
+    $("modePrice").setAttribute("aria-pressed", m === "price");
+    $("priceWrap").hidden = m === "price";
+    $("targetWrap").hidden = m !== "price";
+    render();
+  }
+  $("modeProfit").addEventListener("click", () => setMode("profit"));
+  $("modePrice").addEventListener("click", () => setMode("price"));
+
+  function applyPayout(){
+    const p = PRESETS[$("payout").value];
+    if (p){ $("ebayFx").value = $("payout").value === "local" && LATAM.includes($("live").value) ? LATAM_FX : p.ebayFx; $("recv").value = p.recv; $("minRecv").value = p.minRecv; $("fx").value = p.fx; $("wd").value = p.wd; }
+  }
+  $("payout").addEventListener("change", applyPayout);
+  ["ebayFx","recv","minRecv","fx","wd"].forEach(id => $(id).addEventListener("input", () => { $("payout").value = "custom"; }));
+  $("live").addEventListener("change", () => {
+    const live = $("live").value;
+    $("payout").value = live === "us" ? "us" : "payoneer";
+    applyPayout();
+    $("cur").value = live === "us" ? "" : (CURRENCY[live] || "");
+  });
+  $("cat").addEventListener("change", () => { $("customRateWrap").hidden = $("cat").value !== "custom"; });
+
+  $("exampleBtn").addEventListener("click", () => {
+    if (mode === "price") $("target").value = 5; else $("price").value = 24.99;
+    $("cost").value = 12; $("shipCharged").value = 0; $("shipCost").value = 0;
+    render();
+  });
+  $("clearBtn").addEventListener("click", () => {
+    ["price","target","cost","shipCharged","shipCost","taxAmt"].forEach(id => $(id).value = "");
+    render();
+  });
+
+  document.addEventListener("input", render);
+  document.addEventListener("change", render);
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
