@@ -246,7 +246,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       <div class="f" id="targetWrap" hidden><label for="target" data-i18n="target" style="font-weight:600;font-size:.88rem">Ganancia que quiero</label>
         <div class="target-type"><div class="inp"><input id="target" type="number" inputmode="decimal" step="0.01" placeholder="5"></div>
           <select id="targetType" aria-label="Target type"><option value="usd" data-i18n="ttUsd">$ por venta</option><option value="pct" data-i18n="ttPct">% de margen</option></select></div></div>
-      <label class="f"><span data-i18n="cost">Costo del producto</span><div class="inp pre"><span class="pre">$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="12.00"></div><small data-i18n="costHint">Lo que te cobra tu proveedor</small></label>
+      <label class="f"><span data-i18n="cost">Costo del producto</span><div class="inp pre"><span class="pre">$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="12.00"></div><small data-i18n="costHint">Lo que pagaste por el producto</small></label>
       <label class="f"><span data-i18n="shipCharged">Envío que le cobras al comprador</span><div class="inp pre"><span class="pre">$</span><input id="shipCharged" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small data-i18n="shipChargedHint">0 si ofreces envío gratis</small></label>
       <label class="f"><span data-i18n="shipCost">Tu costo de envío</span><div class="inp pre"><span class="pre">$</span><input id="shipCost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small data-i18n="shipCostHint">0 si ya viene incluido en el precio de tu proveedor</small></label>
       <label class="f" id="taxModeWrap"><span data-i18n="taxMode">Impuesto de venta del comprador</span>
@@ -393,7 +393,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       s2Title:"2. The sale", modeAria:"Calculator mode", modeProfit:"Find my profit", modePrice:"Find my price",
       exampleBtn:"Try an example", clearBtn:"Clear",
       price:"Your selling price", target:"Profit I want", ttUsd:"$ per sale", ttPct:"% margin",
-      cost:"Product cost", costHint:"What your supplier charges you",
+      cost:"Product cost", costHint:"What you paid for the item",
       shipCharged:"Shipping you charge the buyer", shipChargedHint:"0 if you offer free shipping",
       shipCost:"Your shipping cost", shipCostHint:"0 if it’s included in your supplier’s price",
       taxMode:"Buyer’s sales tax", taxAvg:"US average (7.53%)", taxState:"Buyer’s state (average rate)", taxWorst:"Worst case – highest US rate (12.63%)",
@@ -478,7 +478,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       s2Title:"2. La venta", modeAria:"Modo de la calculadora", modeProfit:"Calcular mi ganancia", modePrice:"Calcular mi precio",
       exampleBtn:"Probar con un ejemplo", clearBtn:"Limpiar",
       price:"Tu precio de venta", target:"Ganancia que quiero", ttUsd:"$ por venta", ttPct:"% de margen",
-      cost:"Costo del producto", costHint:"Lo que te cobra tu proveedor",
+      cost:"Costo del producto", costHint:"Lo que pagaste por el producto",
       shipCharged:"Envío que le cobras al comprador", shipChargedHint:"0 si ofreces envío gratis",
       shipCost:"Tu costo de envío", shipCostHint:"0 si ya viene incluido en el precio de tu proveedor",
       taxMode:"Impuesto de venta del comprador", taxAvg:"Promedio de EE. UU. (7.53%)", taxState:"Estado del comprador (tasa promedio)", taxWorst:"Peor escenario – tasa más alta de EE. UU. (12.63%)",
