@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://claritools.github.io/ebay-calculator/">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="What actually reaches your bank from an eBay sale">
+<meta property="og:title" content="eBay calculator: what actually reaches your bank">
 <meta property="og:description" content="Free calculator: eBay fees, international fee, Payoneer, currency conversion and your own costs.">
 <meta property="og:image" content="https://claritools.github.io/ebay-calculator/share-en.png">
 <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 a{color:var(--blue)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header.hero{padding:44px 20px 26px;position:relative}
-.lang{position:absolute;top:16px;right:20px;font:inherit;font-weight:600;font-size:.9rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.lang{position:absolute;top:16px;right:20px;font:inherit;font-weight:600;font-size:.9rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
 .lang:hover{background:var(--ink);color:var(--paper)}
 @media (max-width:520px){header.hero{padding-top:62px}}
 .hero h1{font-stretch:78%;font-weight:800;font-size:clamp(2rem,5vw,3.3rem);line-height:1.02;margin:0 0 12px;max-width:17ch;letter-spacing:-.01em}
@@ -191,8 +191,8 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
 </head>
 <body>
 <header class="hero wrap">
-  <button type="button" class="lang" id="langBtn" data-i18n="langBtn">Spanish</button>
-  <h1 data-i18n="h1">What actually reaches your bank from an eBay sale</h1>
+  <a class="lang" id="langBtn" href="es/" hreflang="es" data-i18n="langBtn">Spanish</a>
+  <h1 data-i18n="h1">eBay calculator: what actually reaches your bank</h1>
   <p data-i18n="heroP">Most eBay calculators stop at the fee. This one follows the money all the way: eBay fees, ads, getting paid abroad, currency conversion and the costs only you know about.</p>
   <span class="verified" data-i18n-html="verified">US fee rates checked December 2026 against <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" target="_blank" rel="noopener">eBay’s official fee page</a>.</span>
 </header>
@@ -376,7 +376,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       title:"eBay Fee & Profit Calculator 2026 – for international sellers",
       metaDesc:"Free eBay fee calculator updated for 2026. See your real profit after eBay fees, the international fee, promoted listings, Payoneer, currency conversion and your own costs.",
       langBtn:"Spanish", langAria:"Ver en español",
-      h1:"What actually reaches your bank from an eBay sale",
+      h1:"eBay calculator: what actually reaches your bank",
       heroP:"Most eBay calculators stop at the fee. This one follows the money all the way: eBay fees, ads, getting paid abroad, currency conversion and the costs only you know about.",
       verified:'US fee rates checked December 2026 against <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" target="_blank" rel="noopener">eBay’s official fee page</a>.',
       s1Title:"1. About you", live:"Where do you live?",
@@ -461,7 +461,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       title:"Calculadora de comisiones y ganancia de eBay 2026 – para vendedores internacionales",
       metaDesc:"Calculadora gratuita de comisiones de eBay actualizada a 2026. Mira tu ganancia real después de las comisiones de eBay, la comisión internacional, los anuncios, Payoneer, la conversión de moneda y tus propios costos.",
       langBtn:"English", langAria:"View in English",
-      h1:"Lo que de verdad llega a tu banco por una venta en eBay",
+      h1:"Calculadora de eBay: lo que de verdad llega a tu banco",
       heroP:"La mayoría de calculadoras de eBay se quedan en la comisión. Esta sigue el dinero hasta el final: comisiones de eBay, anuncios, cobrar desde el extranjero, conversión de moneda y los costos que solo tú conoces.",
       verified:'Tarifas de EE. UU. verificadas en diciembre de 2026 con la <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" target="_blank" rel="noopener">página oficial de comisiones de eBay</a>.',
       s1Title:"1. Sobre ti", live:"¿Dónde vives?",
@@ -790,14 +790,21 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     $("ctaLink").href = t("ctaUrl");
     document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
-    $("langBtn").setAttribute("aria-label", t("langAria"));
+    const lb = $("langBtn");
+    lb.setAttribute("aria-label", t("langAria"));
+    lb.hreflang = lang === "en" ? "es" : "en";
+    lb.href = lang === "en" ? enUrl + "es/" : enUrl;
     document.querySelectorAll(".xrow").forEach(labelRow);
     emptyState();
     render();
   }
-  $("langBtn").addEventListener("click", () => {
-    lang = lang === "en" ? "es" : "en";
-    try { localStorage.setItem("calcLang", lang); } catch(e){}
+  // Es un enlace real (para Google y para abrir en otra pestana); el clic normal cambia el idioma sin borrar lo escrito.
+  $("langBtn").addEventListener("click", ev => {
+    const next = lang === "en" ? "es" : "en";
+    try { localStorage.setItem("calcLang", next); } catch(e){}
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    lang = next;
     try { history.replaceState(null, "", lang === "es" ? enUrl + "es/" : enUrl); } catch(e){}
     applyLang();
   });
