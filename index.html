@@ -149,6 +149,7 @@ section.faq{padding:10px 0 40px;max-width:72ch}
 .faq h2{font-stretch:80%;font-size:1.8rem;margin:10px 0 14px}
 .faq details{border-top:1px solid var(--line);padding:12px 0}
 .faq summary{font-weight:700;cursor:pointer}
+.guides ul{margin:0;padding-left:20px}.guides li{margin-bottom:8px}
 .faq details p{margin:8px 0 0;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:.85rem;color:var(--muted)}
 @media (prefers-reduced-motion: no-preference){.net .big{transition:color .2s}}
@@ -363,6 +364,16 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
   <details><summary data-i18n="q4">How do I find the right price for the profit I want?</summary><p data-i18n="a4">Switch to “Find my price”, enter the profit you want in dollars or as a margin, and the calculator works backwards through every fee and cost to give you the listing price.</p></details>
   <details><summary data-i18n="q5">Are these numbers exact?</summary><p data-i18n="a5">They are estimates based on eBay’s published US fee schedule. Some categories, promotions and account situations change the final amount, so always compare with your eBay and payout statements.</p></details>
 </section>
+<section class="faq guides">
+  <h2 data-i18n="gH">eBay fee guides</h2>
+  <ul>
+    <li data-i18n-html="g1"><a href="https://claritools.github.io/ebay-calculator/guides/fees-by-price/">How much eBay takes, by price</a></li>
+    <li data-i18n-html="g2"><a href="https://claritools.github.io/ebay-calculator/guides/fees-by-category/">eBay fees by category</a></li>
+    <li data-i18n-html="g3"><a href="https://claritools.github.io/ebay-calculator/guides/sales-tax-by-state/">eBay’s fee on sales tax, by state</a></li>
+    <li data-i18n-html="g4"><a href="https://claritools.github.io/ebay-calculator/guides/international-fee/">eBay’s international fee by country</a></li>
+    <li data-i18n-html="g5"><a href="https://claritools.github.io/ebay-calculator/guides/payoneer-fee/">Payoneer’s $1 minimum on eBay payouts</a></li>
+  </ul>
+</section>
 </main>
 
 <footer class="wrap" data-i18n="footer">Estimates only. Not affiliated with eBay Inc. or Payoneer. eBay is a trademark of eBay Inc. Fee rates checked December 2026.</footer>
@@ -442,6 +453,12 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       ctaBtn:"Get the tracker",
       ctaUrl:"https://resellerledger.gumroad.com/l/reseller-tracker",
       freebie:'Free: <a href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">the eBay hidden costs checklist</a> – 20 costs sellers forget to price in.',
+      gH:"eBay fee guides",
+      g1:'<a href="https://claritools.github.io/ebay-calculator/guides/fees-by-price/">How much eBay takes, by price</a>',
+      g2:'<a href="https://claritools.github.io/ebay-calculator/guides/fees-by-category/">eBay fees by category</a>',
+      g3:'<a href="https://claritools.github.io/ebay-calculator/guides/sales-tax-by-state/">eBay’s fee on sales tax, by state</a>',
+      g4:'<a href="https://claritools.github.io/ebay-calculator/guides/international-fee/">eBay’s international fee by country</a>',
+      g5:'<a href="https://claritools.github.io/ebay-calculator/guides/payoneer-fee/">Payoneer’s $1 minimum on eBay payouts</a>',
       faqH:"eBay fees in 2026, briefly",
       q1:"How much does eBay take from a sale?",
       a1:"For most US categories, eBay charges a final value fee of 13.6% of the total sale up to $7,500 (2.35% above that), plus $0.30 per order for sales of $10 or less and $0.40 above $10. Stores at the Basic level or higher pay 12.7% in most categories.",
@@ -527,6 +544,12 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       ctaBtn:"Obtener el tracker",
       ctaUrl:"https://resellerledger.gumroad.com/l/tracker-ganancias-ebay",
       freebie:'Gratis: <a href="https://resellerledger.gumroad.com/l/costos-ocultos-ebay" target="_blank" rel="noopener">la checklist de costos ocultos de eBay</a> – 20 costos que los vendedores olvidan incluir en su precio.',
+      gH:"Guías de comisiones de eBay",
+      g1:'<a href="https://claritools.github.io/ebay-calculator/es/guias/comisiones-por-precio/">Cuánto cobra eBay según el precio</a>',
+      g2:'<a href="https://claritools.github.io/ebay-calculator/es/guias/comisiones-por-categoria/">Comisiones de eBay por categoría</a>',
+      g3:'<a href="https://claritools.github.io/ebay-calculator/es/guias/impuesto-por-estado/">La comisión de eBay sobre el impuesto, por estado</a>',
+      g4:'<a href="https://claritools.github.io/ebay-calculator/es/guias/comision-internacional/">Comisión internacional de eBay por país</a>',
+      g5:'<a href="https://claritools.github.io/ebay-calculator/es/guias/comision-payoneer/">Cuánto cobra Payoneer por recibir de eBay</a>',
       faqH:"Las comisiones de eBay en 2026, en corto",
       q1:"¿Cuánto se queda eBay de una venta?",
       a1:"En la mayoría de categorías de EE. UU., eBay cobra una comisión final de 13.6% del total de la venta hasta $7,500 (2.35% sobre lo que pase de ahí), más $0.30 por orden en ventas de $10 o menos y $0.40 arriba de $10. Con tienda eBay Basic o superior se paga 12.7% en la mayoría de categorías.",
