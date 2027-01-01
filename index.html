@@ -77,6 +77,7 @@ header.hero{padding:44px 20px 26px;position:relative}
 fieldset{border:0;margin:0 0 14px;padding:18px 18px 8px;background:var(--paper);border-radius:6px;border-left:4px solid var(--blue)}
 fieldset.intl{border-left-color:var(--amber)}
 fieldset.extra{border-left-color:var(--muted)}
+fieldset.ads{border-left-color:var(--seg4)}
 legend{float:left;width:100%;padding:0;font-weight:700;font-size:1.08rem;font-stretch:85%;margin-bottom:4px}
 .hint{clear:both;color:var(--muted);font-size:.88rem;margin:0 0 12px}
 .fields{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px 16px;margin-bottom:10px;align-items:start}
@@ -121,6 +122,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .rl .v{white-space:nowrap}
 .rl.info{color:var(--muted);font-size:.85rem}
 .rl.neg .v{color:var(--ink)}
+.rl.ad{border-left:3px solid var(--seg4);padding-left:9px;font-weight:600}
+.rl.adinfo{border-left:3px solid var(--seg4);padding:0 0 5px 9px;color:var(--muted);font-size:.85rem}
 .rl.total{border-top:1.5px dashed var(--line);margin-top:4px;padding-top:9px;font-weight:700}
 .rl.group{color:var(--muted);font-size:.8rem;padding-top:12px;font-weight:600}
 .net{border-top:2px solid var(--ink);margin-top:12px;padding-top:12px}
@@ -143,7 +146,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .cta h3{margin:0 0 6px;font-size:1.05rem;font-stretch:85%}
 .cta p{margin:0 0 12px;font-size:.92rem;opacity:.85}
 .cta a.btn{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:4px}
-.freebie{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.freebie{margin-top:18px;background:var(--paper);border:1.5px solid var(--green);border-radius:6px;padding:16px 18px}
+.freebie b{display:block;font-stretch:85%;font-size:1.05rem}
+.freebie span{display:block;font-size:.92rem;color:var(--muted);margin:4px 0 12px}
+.freebie .btn2{display:inline-block;background:var(--green);color:var(--paper);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:4px}
 
 section.faq{padding:10px 0 40px;max-width:72ch}
 .faq h2{font-stretch:80%;font-size:1.8rem;margin:10px 0 14px}
@@ -250,6 +256,20 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       <label class="f"><span data-i18n="cost">Product cost</span><div class="inp pre"><span class="pre">$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="12.00"></div><small data-i18n="costHint">What you paid for the item</small></label>
       <label class="f"><span data-i18n="shipCharged">Shipping you charge the buyer</span><div class="inp pre"><span class="pre">$</span><input id="shipCharged" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small data-i18n="shipChargedHint">0 if you offer free shipping</small></label>
       <label class="f"><span data-i18n="shipCost">Your shipping cost</span><div class="inp pre"><span class="pre">$</span><input id="shipCost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div><small data-i18n="shipCostHint">0 if it’s included in your supplier’s price</small></label>
+      <label class="f"><span data-i18n="cat">eBay category</span>
+        <select id="cat">
+          <option value="most" data-i18n="catMost">Most categories</option>
+          <option value="media" data-i18n="catMedia">Books, movies &amp; music (not vinyl)</option>
+          <option value="cards" data-i18n="catCards">Trading cards &amp; comics</option>
+          <option value="coins" data-i18n="catCoins">Coins &amp; paper money (not bullion)</option>
+          <option value="jewelry" data-i18n="catJewelry">Jewelry (not watches)</option>
+          <option value="watches" data-i18n="catWatches">Watches, parts &amp; accessories</option>
+          <option value="bags" data-i18n="catBags">Women’s bags &amp; handbags</option>
+          <option value="shoes" data-i18n="catShoes">Athletic shoes</option>
+          <option value="guitars" data-i18n="catGuitars">Guitars &amp; basses</option>
+          <option value="custom" data-i18n="catCustom">Other – enter my own rate</option>
+        </select><small id="catNote"></small></label>
+      <label class="f" id="customRateWrap" hidden><span data-i18n="customRate">eBay selling fee rate</span><div class="inp suf"><span class="suf">%</span><input id="customRate" type="number" inputmode="decimal" min="0" step="0.01" value="13.6"></div></label>
       <label class="f" id="taxModeWrap"><span data-i18n="taxMode">Buyer’s sales tax</span>
         <select id="taxMode">
           <option value="avg" data-i18n="taxAvg">US average (7.53%)</option>
@@ -267,22 +287,27 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
     <p class="hint" id="noTaxP" hidden data-i18n="noTaxNote">US sales tax only applies to buyers in the US, so it’s not included here.</p>
   </fieldset>
 
+  <fieldset class="ads">
+    <legend data-i18n="s3Title">3. eBay ads (optional)</legend>
+    <p class="hint" data-i18n="adsIntro">Do you pay eBay to promote your listing (Promoted Listings)?</p>
+    <div class="fields">
+      <label class="f"><span data-i18n="adType">Type of campaign</span>
+        <select id="adType">
+          <option value="none" data-i18n="adNone">I don’t use ads</option>
+          <option value="general" data-i18n="adGeneral">General (% when it sells)</option>
+          <option value="priority" data-i18n="adPriority">Priority (pay per click)</option>
+        </select></label>
+      <label class="f" id="adsWrap" hidden><span data-i18n="ads">Your ad rate</span><div class="inp suf"><span class="suf">%</span><input id="ads" type="number" inputmode="decimal" min="0" step="0.1" placeholder="5"></div><small data-i18n="adsHint">eBay charges it on the total the buyer pays, including shipping and tax.</small></label>
+      <label class="f" id="adSpendWrap" hidden><span data-i18n="adSpend">What you paid for clicks</span><div class="inp pre"><span class="pre">$</span><input id="adSpend" type="number" inputmode="decimal" min="0" step="0.01" placeholder="20.00"></div><small data-i18n="adSpendHint">“Ad fees” in your eBay Advertising dashboard</small></label>
+      <label class="f" id="adSalesWrap" hidden><span data-i18n="adSales">Sales those ads brought</span><input id="adSales" type="number" inputmode="numeric" min="1" step="1" placeholder="5"><small data-i18n="adSalesHint">“Quantity sold” for the same dates. We split the cost between them.</small></label>
+    </div>
+    <p class="step-note" id="adNote" hidden></p>
+  </fieldset>
+
   <details class="adv" id="adv">
-    <summary><span data-i18n="advTitle">Advanced settings</span><small data-i18n="advSub">eBay category, ads, store, how you get paid, extra costs</small></summary>
+    <summary><span data-i18n="advTitle">Advanced settings</span><small data-i18n="advSub">eBay Store, account rating, how you get paid, extra costs</small></summary>
     <fieldset>
       <legend data-i18n="legEbay">eBay options</legend>
-      <div class="fields">
-        <label class="f"><span data-i18n="cat">Category</span>
-          <select id="cat">
-            <option value="most" data-i18n="catMost">Most categories</option>
-            <option value="shoes" data-i18n="catShoes">Athletic shoes</option>
-            <option value="watches" data-i18n="catWatches">Watches, parts &amp; accessories</option>
-            <option value="custom" data-i18n="catCustom">Other – enter my own rate</option>
-          </select>
-        </label>
-        <label class="f" id="customRateWrap" hidden><span data-i18n="customRate">eBay selling fee rate</span><div class="inp suf"><span class="suf">%</span><input id="customRate" type="number" inputmode="decimal" min="0" step="0.01" value="13.6"></div></label>
-        <label class="f"><span data-i18n="ads">Do you pay eBay to promote your listing?</span><div class="inp suf"><span class="suf">%</span><input id="ads" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div><small data-i18n="adsHint">Your “Promoted Listings” ad rate. 0 if you don’t promote.</small></label>
-      </div>
       <label class="check"><input type="checkbox" id="store"><span><span data-i18n="store">I have an eBay Store (Basic or higher)</span><small data-i18n="storeHint">Lowers the fee in most categories. Leave it off with a Starter store: it pays the same rate as no store.</small></span></label>
       <label class="check"><input type="checkbox" id="below"><span><span data-i18n="below">My account is rated “Below Standard”</span><small data-i18n="belowHint">A penalty for poor seller performance: eBay adds 6 points to its fee (7 after four months in a row)</small></span></label>
     </fieldset>
@@ -346,12 +371,13 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
     </div>
   </div>
 
+  <div class="freebie" data-i18n-html="freebie"><b>Is there a cost you’re missing?</b><span>A free PDF with 20 costs eBay sellers forget to price in.</span><a class="btn2" href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">Get the free checklist</a></div>
+
   <div class="cta">
     <h3 data-i18n="ctaH">Doing this one sale at a time?</h3>
     <p data-i18n="ctaP">The Reseller Profit Tracker for Google Sheets does this math for every sale automatically, plus your inventory, monthly profit and payouts in your own currency. One-time purchase that runs in Google Sheets, so you don’t need Excel or any subscription.</p>
     <a class="btn" id="ctaLink" href="https://resellerledger.gumroad.com/l/reseller-tracker" target="_blank" rel="noopener" data-i18n="ctaBtn">Get the tracker</a>
   </div>
-  <p class="freebie" data-i18n-html="freebie">Free: <a href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">the eBay hidden costs checklist</a> – 20 costs sellers forget to price in.</p>
 </aside>
 </div>
 
@@ -415,9 +441,22 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       taxAmtLbl:"Tax amount", taxAmtHint:"In your order’s fee details, under “Fees based on”",
       taxNote:'The buyer’s sales tax depends on where they live, so eBay’s fee changes a little with every sale. Rates from <a href="https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/" target="_blank" rel="noopener">Tax Foundation, July 2026</a>: the 7.53% national average and every state’s rate.',
       noTaxNote:"US sales tax only applies to buyers in the US, so it’s not included here.",
-      advTitle:"Advanced settings", advSub:"eBay category, ads, store, how you get paid, extra costs",
-      legEbay:"eBay options", cat:"Category", catMost:"Most categories", catShoes:"Athletic shoes", catWatches:"Watches, parts & accessories", catCustom:"Other – enter my own rate",
-      customRate:"eBay selling fee rate", ads:"Do you pay eBay to promote your listing?", adsHint:"Your “Promoted Listings” ad rate. 0 if you don’t promote.",
+      advTitle:"Advanced settings", advSub:"eBay Store, account rating, how you get paid, extra costs",
+      legEbay:"eBay options", cat:"eBay category", catMost:"Most categories", catMedia:"Books, movies & music (not vinyl)", catCards:"Trading cards & comics", catCoins:"Coins & paper money (not bullion)", catJewelry:"Jewelry (not watches)", catWatches:"Watches, parts & accessories", catBags:"Women’s bags & handbags", catShoes:"Athletic shoes", catGuitars:"Guitars & basses", catCustom:"Other – enter my own rate",
+      cnTier:(r,cap,next)=>`eBay charges ${r} up to ${cap} and ${next} on the rest.`,
+      cnFlat:(r,cap,next)=>`eBay charges ${r}, or ${next} on the whole sale if the total is over ${cap}.`,
+      cnWatch:(r,c1,r2,c2,r3)=>`eBay charges ${r} up to ${c1}, ${r2} up to ${c2} and ${r3} on the rest.`,
+      cnShoes:(r,next)=>`eBay charges ${r}, or ${next} with no fee per order if the total is $150 or more.`,
+      cnCustom:"Find your rate on eBay’s fee page.",
+      cnStore:" With a store, electronics, cameras and computers pay less: choose “Other” and enter that rate.",
+      customRate:"eBay selling fee rate", s3Title:"3. eBay ads (optional)", adsIntro:"Do you pay eBay to promote your listing (Promoted Listings)?",
+      adType:"Type of campaign", adNone:"I don’t use ads", adGeneral:"General (% when it sells)", adPriority:"Priority (pay per click)",
+      ads:"Your ad rate", adsHint:"eBay charges it on the total the buyer pays, including shipping and tax.",
+      adSpend:"What you paid for clicks", adSpendHint:"“Ad fees” in your eBay Advertising dashboard",
+      adSales:"Sales those ads brought", adSalesHint:"“Quantity sold” for the same dates. We split the cost between them.",
+      adNoteG:"You only pay if the item sells within 30 days of a click on your ad.",
+      adNoteP:"You pay for every click, even if nobody buys. That’s why we use the average cost per sale.",
+      adNoteP2:a=>`Your ads cost ${a} for each sale. You pay for every click, even if nobody buys.`,
       store:"I have an eBay Store (Basic or higher)", storeHint:"Lowers the fee in most categories. Leave it off with a Starter store: it pays the same rate as no store.",
       below:"My account is rated “Below Standard”", belowHint:"A penalty for poor seller performance: eBay adds 6 points to its fee (7 after four months in a row)",
       legIntl:"How you get paid", intlHint:"If you live outside the US, part of your payout disappears before it reaches your bank. Rates vary by country, so every number here is editable.",
@@ -437,7 +476,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       vLoss:"Loss – you lose money on this sale", vRisky:"Risky margin", vThin:"Thin margin", vHealthy:"Healthy margin",
       vNote:"Guide only: under 10% margin is risky, 10–20% is thin, over 20% is healthy.",
       lBuyer:"Buyer pays you (item + shipping)", lTax:"Sales tax – paid by the buyer, sent to the state by eBay",
-      gEbay:"eBay", lFvf:"eBay selling fee", lPerOrder:"Fee per order", lPenalty:"Below Standard penalty", lAds:"Promoted listing", lIntl:"International fee", lPayout:"eBay pays you",
+      gEbay:"eBay", lFvf:"eBay selling fee", lPerOrder:"Fee per order", lPenalty:"Below Standard penalty", lAdsG:p=>`Ads – General (${p})`, lAdsP:"Ads – Priority (per sale)", lNoAds:"Your profit without ads", lIntl:"International fee", lPayout:"eBay pays you",
       gPaid:"Getting paid", lEbayFx:"eBay currency conversion", lRecv:"Receiving fee", lFx:"Conversion to your currency", lWd:"Withdrawal fee (your share)", lBank:"Reaches your bank",
       gCosts:"Your costs", lCost:"Product cost", lShipCost:"Your shipping cost", extraDefault:"Extra cost",
       targetNo:"That profit isn’t reachable with these costs. Lower the target or your costs.",
@@ -452,7 +491,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       ctaP:"The Reseller Profit Tracker for Google Sheets does this math for every sale automatically, plus your inventory, monthly profit and payouts in your own currency. One-time purchase that runs in Google Sheets, so you don’t need Excel or any subscription.",
       ctaBtn:"Get the tracker",
       ctaUrl:"https://resellerledger.gumroad.com/l/reseller-tracker",
-      freebie:'Free: <a href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">the eBay hidden costs checklist</a> – 20 costs sellers forget to price in.',
+      freebie:'<b>Is there a cost you’re missing?</b><span>A free PDF with 20 costs eBay sellers forget to price in.</span><a class="btn2" href="https://resellerledger.gumroad.com/l/ebay-hidden-costs" target="_blank" rel="noopener">Get the free checklist</a>',
       gH:"eBay fee guides",
       g1:'<a href="https://claritools.github.io/ebay-calculator/guides/fees-by-price/">How much eBay takes, by price</a>',
       g2:'<a href="https://claritools.github.io/ebay-calculator/guides/fees-by-category/">eBay fees by category</a>',
@@ -506,9 +545,22 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       taxAmtLbl:"Monto del impuesto", taxAmtHint:"En los detalles de la tarifa de tu orden, bajo “Tarifas basadas en”",
       taxNote:'El impuesto del comprador depende de dónde vive, así que la comisión de eBay cambia un poco en cada venta. Tasas de <a href="https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/" target="_blank" rel="noopener">Tax Foundation, julio 2026</a>: el promedio nacional de 7.53% y la tasa de cada estado.',
       noTaxNote:"El impuesto de venta de EE. UU. solo aplica a compradores en EE. UU., así que no se incluye aquí.",
-      advTitle:"Ajustes avanzados", advSub:"Categoría de eBay, anuncios, tienda, cómo cobras tu dinero, costos adicionales",
-      legEbay:"Opciones de eBay", cat:"Categoría", catMost:"La mayoría de categorías", catShoes:"Tenis deportivos", catWatches:"Relojes, partes y accesorios", catCustom:"Otra – ingresar mi propia tarifa",
-      customRate:"Tarifa de comisión de eBay", ads:"¿Le pagas a eBay para promocionar tu anuncio?", adsHint:"Tu tarifa de “Promoted Listings”. 0 si no promocionas.",
+      advTitle:"Ajustes avanzados", advSub:"Tienda eBay, calificación de tu cuenta, cómo cobras tu dinero, costos adicionales",
+      legEbay:"Opciones de eBay", cat:"Categoría de eBay", catMost:"La mayoría de categorías", catMedia:"Libros, películas y música (no vinilos)", catCards:"Tarjetas coleccionables y cómics", catCoins:"Monedas y billetes (no lingotes)", catJewelry:"Joyería (no relojes)", catWatches:"Relojes, partes y accesorios", catBags:"Bolsos y carteras de mujer", catShoes:"Tenis deportivos", catGuitars:"Guitarras y bajos", catCustom:"Otra – ingresar mi propia tarifa",
+      cnTier:(r,cap,next)=>`eBay cobra ${r} hasta ${cap} y ${next} sobre el resto.`,
+      cnFlat:(r,cap,next)=>`eBay cobra ${r}, o ${next} sobre toda la venta si el total pasa de ${cap}.`,
+      cnWatch:(r,c1,r2,c2,r3)=>`eBay cobra ${r} hasta ${c1}, ${r2} hasta ${c2} y ${r3} sobre el resto.`,
+      cnShoes:(r,next)=>`eBay cobra ${r}, o ${next} sin cargo por orden si el total es de $150 o más.`,
+      cnCustom:"Busca tu tarifa en la página de comisiones de eBay.",
+      cnStore:" Con tienda, electrónica, cámaras y computadoras pagan menos: elige “Otra” y escribe esa tarifa.",
+      customRate:"Tarifa de comisión de eBay", s3Title:"3. Anuncios de eBay (opcional)", adsIntro:"¿Le pagas a eBay para promocionar tu artículo (Promoted Listings)?",
+      adType:"Tipo de campaña", adNone:"No uso anuncios", adGeneral:"General (% al vender)", adPriority:"Priority (pago por clic)",
+      ads:"Tu tarifa de anuncio", adsHint:"eBay la cobra sobre el total que paga el comprador, con envío e impuesto.",
+      adSpend:"Lo que pagaste por los clics", adSpendHint:"Las tarifas de anuncios en tu panel de publicidad de eBay",
+      adSales:"Ventas que trajeron esos anuncios", adSalesHint:"La cantidad vendida en esas mismas fechas. Repartimos el costo entre ellas.",
+      adNoteG:"Solo pagas si el artículo se vende dentro de los 30 días después de un clic en tu anuncio.",
+      adNoteP:"Pagas cada clic, aunque nadie compre. Por eso usamos el costo promedio por venta.",
+      adNoteP2:a=>`Tus anuncios cuestan ${a} por cada venta. Pagas cada clic, aunque nadie compre.`,
       store:"Tengo una tienda eBay (Basic o superior)", storeHint:"Baja la comisión en la mayoría de categorías. No la marques si tienes la tienda Starter: paga lo mismo que sin tienda.",
       below:"Mi cuenta tiene calificación “Below Standard”", belowHint:"Una penalización por bajo desempeño: eBay suma 6 puntos a su comisión (7 después de cuatro meses seguidos)",
       legIntl:"Cómo cobras tu dinero", intlHint:"Si vives fuera de EE. UU., parte de tu pago desaparece antes de llegar a tu banco. Las tarifas cambian según el país, así que todos los números se pueden editar.",
@@ -528,7 +580,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       vLoss:"Pérdida – pierdes dinero en esta venta", vRisky:"Margen arriesgado", vThin:"Margen justo", vHealthy:"Margen sano",
       vNote:"Solo como guía: menos de 10% de margen es arriesgado, de 10% a 20% es justo y más de 20% es sano.",
       lBuyer:"El comprador te paga (artículo + envío)", lTax:"Impuesto de venta – lo paga el comprador y eBay lo entrega al estado",
-      gEbay:"eBay", lFvf:"Comisión de eBay por vender", lPerOrder:"Cargo por orden", lPenalty:"Penalización Below Standard", lAds:"Anuncio promocionado", lIntl:"Comisión internacional", lPayout:"eBay te deposita",
+      gEbay:"eBay", lFvf:"Comisión de eBay por vender", lPerOrder:"Cargo por orden", lPenalty:"Penalización Below Standard", lAdsG:p=>`Anuncios – General (${p})`, lAdsP:"Anuncios – Priority (por venta)", lNoAds:"Tu ganancia sin anuncios", lIntl:"Comisión internacional", lPayout:"eBay te deposita",
       gPaid:"Cobrar tu dinero", lEbayFx:"Conversión de moneda de eBay", lRecv:"Comisión por recibir", lFx:"Conversión a tu moneda", lWd:"Comisión por retiro (tu parte)", lBank:"Llega a tu banco",
       gCosts:"Tus costos", lCost:"Costo del producto", lShipCost:"Tu costo de envío", extraDefault:"Costo adicional",
       targetNo:"Esa ganancia no se puede alcanzar con estos costos. Baja la meta o tus costos.",
@@ -543,7 +595,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       ctaP:"El Reseller Profit Tracker para Google Sheets hace este cálculo automáticamente para todas tus ventas, además de tu inventario, tu ganancia mensual y tus pagos en tu propia moneda. Es un pago único y funciona en Google Sheets, así que no necesitas Excel ni suscripciones.",
       ctaBtn:"Obtener el tracker",
       ctaUrl:"https://resellerledger.gumroad.com/l/tracker-ganancias-ebay",
-      freebie:'Gratis: <a href="https://resellerledger.gumroad.com/l/costos-ocultos-ebay" target="_blank" rel="noopener">la checklist de costos ocultos de eBay</a> – 20 costos que los vendedores olvidan incluir en su precio.',
+      freebie:'<b>¿Te falta contar algún costo?</b><span>Un PDF gratis con 20 costos que los vendedores de eBay olvidan incluir en su precio.</span><a class="btn2" href="https://resellerledger.gumroad.com/l/costos-ocultos-ebay" target="_blank" rel="noopener">Descargar la checklist gratis</a>',
       gH:"Guías de comisiones de eBay",
       g1:'<a href="https://claritools.github.io/ebay-calculator/es/guias/comisiones-por-precio/">Cuánto cobra eBay según el precio</a>',
       g2:'<a href="https://claritools.github.io/ebay-calculator/es/guias/comisiones-por-categoria/">Comisiones de eBay por categoría</a>',
@@ -611,15 +663,28 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
     }
     return fee;
   }
+  // Tarifas por categoria: [hasta, tasa]. n = sin tienda o Starter, s = Basic o superior.
+  // flat = la tasa se cobra sobre TODA la venta, no por tramos. Fuente: ebay.com, 1 ene 2027.
+  const CATS = {
+    most:{n:[[7500,.136],[Infinity,.0235]], s:[[2500,.127],[Infinity,.0235]]},
+    media:{n:[[7500,.153],[Infinity,.0235]], s:[[2500,.153],[Infinity,.0235]]},
+    cards:{n:[[7500,.1325],[Infinity,.0235]], s:[[2500,.1235],[Infinity,.0235]]},
+    coins:{n:[[7500,.1325],[Infinity,.0235]], s:[[4000,.09],[Infinity,.0235]]},
+    guitars:{n:[[7500,.067],[Infinity,.0235]], s:[[2500,.067],[Infinity,.0235]]},
+    watches:{n:[[1000,.15],[7500,.065],[Infinity,.03]], s:[[1000,.125],[5000,.04],[Infinity,.03]]},
+    jewelry:{flat:true, n:[[5000,.15],[Infinity,.09]], s:[[5000,.13],[Infinity,.07]]},
+    bags:{flat:true, n:[[2000,.15],[Infinity,.09]], s:[[2000,.13],[Infinity,.07]]}
+  };
   function ebayFees(base, s){
     let fvf, perOrder = base <= 10 ? 0.30 : 0.40;
-    const store = s.store;
-    if (s.cat === "most") fvf = tiered(base, store ? [[2500,.127],[Infinity,.0235]] : [[7500,.136],[Infinity,.0235]]);
-    else if (s.cat === "shoes"){
+    const store = s.store, c = CATS[s.cat];
+    if (c){
+      const tiers = store ? c.s : c.n;
+      fvf = c.flat ? base * tiers.find(x => base <= x[0])[1] : tiered(base, tiers);
+    } else if (s.cat === "shoes"){
       if (base >= 150){ fvf = base * (store ? .07 : .08); perOrder = 0; }
       else fvf = base * (store ? .127 : .136);
-    } else if (s.cat === "watches") fvf = tiered(base, store ? [[1000,.125],[5000,.04],[Infinity,.03]] : [[1000,.15],[7500,.065],[Infinity,.03]]);
-    else fvf = base * s.customRate;
+    } else fvf = base * s.customRate;
     const penalty = s.below ? base * 0.06 : 0;
     return {fvf, perOrder, penalty};
   }
@@ -632,7 +697,9 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       ship:num("shipCharged"), cost:num("cost"), shipCost:num("shipCost"),
       taxMode: buyers === "us" ? $("taxMode").value : "none",
       tax:num("tax")/100, taxAmt:num("taxAmt"), taxState:(parseFloat($("taxStateSel").value)||0)/100,
-      cat:$("cat").value, customRate:num("customRate")/100, ads:num("ads")/100,
+      cat:$("cat").value, customRate:num("customRate")/100, adType:$("adType").value,
+      ads:$("adType").value === "general" ? num("ads")/100 : 0,
+      adFixed:$("adType").value === "priority" ? num("adSpend") / Math.max(1, num("adSales")||1) : 0,
       store:$("store").checked, below:$("below").checked,
       ebayFx:num("ebayFx")/100, recv:num("recv")/100, minRecv:num("minRecv"), payoutSales:Math.max(1, num("payoutSales")||1),
       fx:num("fx")/100, wd:num("wd"), wdSales:Math.max(1, num("wdSales")||1),
@@ -651,7 +718,7 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
       sale * (s.taxMode === "avg" ? 0.0753 : s.taxMode === "state" ? s.taxState : s.taxMode === "worst" ? 0.1263 : s.tax);
     const base = sale + taxAmt;
     const f = ebayFees(base, s);
-    const adsFee = base * s.ads;
+    const adsFee = base * s.ads + s.adFixed;
     const intlFee = base * s.intl;
     const payout = sale - f.fvf - f.perOrder - f.penalty - adsFee - intlFee;
     const ebayFxFee = Math.max(0, payout) * s.ebayFx;
@@ -697,9 +764,28 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
     $("taxNoteP").hidden = !usBuyers; $("noTaxP").hidden = usBuyers;
   }
 
+  function explainCat(s){
+    const p = x => +(x*100).toFixed(2) + "%", m = x => "$" + x.toLocaleString("en-US");
+    const c = CATS[s.cat], r = c && (s.store ? c.s : c.n);
+    let n;
+    if (s.cat === "custom") n = t("cnCustom");
+    else if (s.cat === "shoes") n = t("cnShoes")(s.store ? "12.7%" : "13.6%", s.store ? "7%" : "8%");
+    else if (c.flat) n = t("cnFlat")(p(r[0][1]), m(r[0][0]), p(r[1][1]));
+    else if (r.length === 3) n = t("cnWatch")(p(r[0][1]), m(r[0][0]), p(r[1][1]), m(r[1][0]), p(r[2][1]));
+    else n = t("cnTier")(p(r[0][1]), m(r[0][0]), p(r[1][1]));
+    $("catNote").textContent = n + (s.cat === "most" && s.store ? t("cnStore") : "");
+  }
+  function explainAds(s){
+    $("adsWrap").hidden = s.adType !== "general";
+    $("adSpendWrap").hidden = $("adSalesWrap").hidden = s.adType !== "priority";
+    $("adNote").hidden = s.adType === "none";
+    $("adNote").textContent = s.adType === "general" ? t("adNoteG") : s.adFixed > 0 && has("adSales") ? t("adNoteP2")(money(s.adFixed)) : t("adNoteP");
+  }
+
   function render(){
     explainIntl();
     const s = readState();
+    explainCat(s); explainAds(s);
     const ready = mode === "profit" ? (has("price")) : (has("target"));
     $("emptyReceipt").hidden = ready; $("result").hidden = !ready;
     $("emptyReceipt").textContent = mode === "profit" ? t("emptyState") : t("emptyTarget");
@@ -727,7 +813,10 @@ details.adv fieldset{margin:0;border-radius:0;border-left:0;border-top:1px solid
     if (r.perOrder) h += line(t("lPerOrder"), neg(r.perOrder), "neg");
     if (r.intlFee) h += line(t("lIntl"), neg(r.intlFee), "neg");
     if (r.penalty) h += line(t("lPenalty"), neg(r.penalty), "neg");
-    if (r.adsFee) h += line(t("lAds"), neg(r.adsFee), "neg");
+    if (r.adsFee){
+      h += line(s.adType === "general" ? t("lAdsG")(+(s.ads*100).toFixed(2) + "%") : t("lAdsP"), neg(r.adsFee), "ad");
+      h += line(t("lNoAds"), money(compute({...s, ads:0, adFixed:0}, price).net), "adinfo");
+    }
     h += line(t("lPayout"), money(r.payout), "total");
     if (r.ebayFxFee || r.recvFee || r.fxFee || r.wdFee){
       h += `<div class="rl group">${t("gPaid")}</div>`;
